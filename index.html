@@ -5480,6 +5480,8 @@ body.in-station #isllabs,body[data-modal] #isllabs,body.voteonly #isllabs,body.v
 .il.who>em{font-style:normal;font-size:.62rem;font-weight:700;color:#eef1ff;background:rgba(2,7,10,.6);padding:.16rem .42rem;border-radius:999px;border:1px solid rgba(255,255,255,.12)}
 .il.who.me>em{background:var(--ia);color:#02070A;border-color:transparent;font-weight:900}
 .il.who.tch>em{background:#FFD400;color:#02070A;border-color:transparent;font-weight:900}
+.il.who>em .ach{margin-left:.38rem;padding-left:.38rem;border-left:1px solid rgba(255,255,255,.28);color:#FFD400;font-weight:800}.il.who.me>em .ach{color:#02070A;border-left-color:rgba(2,7,10,.3)}
+.il.who.crew.gold>em{border-color:#FFD400;box-shadow:0 0 0 1px rgba(255,212,0,.45),0 0 14px rgba(255,212,0,.4)}
 .il.who .bub{position:absolute;left:0;bottom:1.5rem;transform:translate(-50%,0) scale(.6);transform-origin:50% 100%;opacity:0;background:#fdfdff;color:#0b1020;font-size:.72rem;font-weight:700;line-height:1.35;padding:.42rem .65rem;border-radius:.85rem;box-shadow:0 8px 22px rgba(0,0,0,.4);white-space:normal;width:max-content;max-width:11rem;transition:transform .32s cubic-bezier(.3,1.35,.5,1),opacity .2s;pointer-events:none}
 .il.who .bub:after{content:"";position:absolute;left:50%;bottom:-.28rem;width:.6rem;height:.6rem;background:inherit;transform:translateX(-50%) rotate(45deg);border-radius:.1rem}
 .il.who .bub.on{opacity:1;transform:translate(-50%,0) scale(1)}
@@ -6097,7 +6099,7 @@ function cheerSay(L){var c=astros.filter(function(a){return a.g.visible&&a.home=
 var LINES=['第一站的作品交了！','這個指令好好用','我的網頁做出來了','誰可以幫我看一下流程圖？','原來用講的就可以','老師這招太神了','我把報價單做成網頁了','深度研究跑出 12 頁報告','剛剛那個再示範一次','我投你一票','Notebook 裝好資料了','下課一起研究','哇你的造型好帥','我的表格問出重點了','這一站我做完了','第二大腦開張','等等上台分享','我也想做這個','謝謝你教我','今天收穫好多'];
 var MEGA=[['Emma','第二站的網頁做出來了，大家來看！'],['Mia','誰有做報價單的指令？求分享'],['阿翔','我把每天的日報交給 AI 了，省 40 分鐘'],['大偉','第三站在這裡集合，一起做知識庫'],['阿倫','第一次做出流程圖，太有成就感了']];
 function say(A,txt,ms){var b=A.lab.el.lastChild;b.textContent=txt;b.classList.add('on');A.say=clock+(ms||3400)/1000;clearTimeout(A.st);A.st=setTimeout(function(){b.classList.remove('on');},ms||3400);}
-var chatAcc=0;function chatTick(dt){if(on<.9||document.hidden||!liveEff)return;chatAcc+=dt;if(chatAcc<2.4)return;chatAcc=0;var c=astros.filter(function(a){return !a.me&&!a.tch&&!(a.say>clock);});if(!c.length)return;var A=c[Math.floor(Math.random()*c.length)];say(A,LINES[Math.floor(Math.random()*LINES.length)]);}
+var chatAcc=0;function chatTick(dt){if(on<.9||document.hidden||!liveEff)return;chatAcc+=dt;if(chatAcc<2.4)return;chatAcc=0;var c=astros.filter(function(a){return !a.me&&!a.tch&&!a.crew&&!(a.say>clock);});if(!c.length)return;var A=c[Math.floor(Math.random()*c.length)];say(A,LINES[Math.floor(Math.random()*LINES.length)]);}
 
 /* ---------- 名牌 ---------- */
 var labs=el('div');labs.id='isllabs';document.body.appendChild(labs);var LB=[];
@@ -6244,10 +6246,19 @@ addEventListener('keydown',function(e){if(wardOn){if(e.key==='Escape')closeWard(
 function wardTick(dt){if(!wardOn||!W3)return;var c=W3.cv,w=c.clientWidth,h=c.clientHeight;if(!w||!h)return;if(w!==W3.w||h!==W3.h){W3.w=w;W3.h=h;W3.r.setSize(w,h,false);W3.c.aspect=w/h;var pt=w/h<.62||innerWidth<=760;W3.c.position.set(0,K.v2&&pt?.5:.66,K.v2?(pt?2.3:1.95):(w/h<.62?2.7:2.05));W3.c.lookAt(0,K.v2?(pt?.27:.4):.42,0);W3.c.updateProjectionMatrix();}
  if(!wdrag){wyaw+=wv*dt;wv*=Math.exp(-dt*3.5);if(Math.abs(wv)<.05&&!RM&&!K.v2)wyaw+=dt*.35;}wpop+=(0-wpop)*Math.min(1,dt*9);W3.piv.rotation.y=wyaw;W3.piv.scale.setScalar(1+wpop*.09);if(W3.fig){if(K.v2){var hw=wlook[0]*.6-Math.atan2(Math.sin(wyaw),Math.cos(wyaw));K.look(W3.fig,Math.max(-.75,Math.min(.75,hw)),wlook[1]*.28);}K.pose(W3.fig,clock*5,(RM||K.v2)?0:.55,0,clock);}W3.r.render(W3.s,W3.c);}
 function remakeMe(){if(me){var i=astros.indexOf(me);if(i>=0)astros.splice(i,1);var j=LB.indexOf(me.lab);if(j>=0)LB.splice(j,1);me.lab.el.remove();me.home.g.remove(me.g);K.dispose(me.g);}
- me=mkAstro(myName(),look,port,{me:true,big:1.12});me.g.position.set(.25,.085,2.1);me.tx=me.g.position.x;me.tz=me.g.position.z;me.yaw=me.g.rotation.y=0;}
+ me=mkAstro(myName(),look,port,{me:true,big:1.12});me.g.position.set(.25,.085,2.1);me.tx=me.g.position.x;me.tz=me.g.position.z;me.yaw=me.g.rotation.y=0;if(meCrew)crewTag(me,meCrew);}
+/* 人力發展遊戲的玩家：打完過一次「今天的三通」的人，取代示範同學走在島上。名牌多一個稱號，點名牌會說他的成就（不顯示分數、不排名）。
+   名單由遊戲入口（site_gate.js）拿到後交進來，只有開通遊戲的人拿得到，學生看到的還是示範同學 */
+function crewTag(A,c){var L=A.lab.el,em=L.firstChild;if(!em.querySelector('.ach')){var s=el('span','ach');em.appendChild(s);}em.querySelector('.ach').textContent=c.tag||'';L.classList.add('crew');L.classList.toggle('gold',!!c.gold);A.crew=c;if(!A.me)L.onclick=function(e){e.stopPropagation();closeCards();say(A,c.line||c.tag||'',4600);};}
+function dropAstro(A){var i=astros.indexOf(A);if(i>=0)astros.splice(i,1);var j=LB.indexOf(A.lab);if(j>=0)LB.splice(j,1);clearTimeout(A.st);A.lab.el.remove();A.home.g.remove(A.g);K.dispose(A.g);if(chatWith===A){chatWith=null;closeCards();}}
+window.ISLCREW=function(list){list=list||[];demoA.forEach(function(D,i){if(D&&D.crew){var h=D.home;dropAstro(D);demoA[i]={home:h,gone:1};}});
+ var was=meCrew;meCrew=list.filter(function(c){return c.self;})[0]||null;if(me&&(was||meCrew))remakeMe();
+ list.filter(function(c){return !c.self;}).slice(0,demoA.length).forEach(function(c,i){var D=demoA[i],home=D.home,lk,A;try{lk=c.look&&c.look.zone?JSON.parse(JSON.stringify(c.look)):null;if(lk&&lk.zone==='p')lk.zone='m';lk=K.fixLook(lk||K.randomLook(i+9.5,'m'));}catch(e){lk=K.randomLook(i+9.5);}
+  if(!D.gone)dropAstro(D);try{A=mkAstro(c.n,lk,home,{seed:i*4.1+1});}catch(e){try{A=mkAstro(c.n,K.randomLook(i+9.5),home,{seed:i*4.1+1});}catch(e2){demoA[i]={home:home,gone:1};return;}}crewTag(A,c);demoA[i]=A;});};
 
 /* ---------- 把人放上島 ---------- */
-(function(){for(var n=0;n<NA;n++){var I=n<4?port:isles[n%5];mkAstro(CN[n],K.randomLook(n+2.5),I,{seed:n*4.1+1});}
+var demoA=[],meCrew=null;
+(function(){for(var n=0;n<NA;n++){var I=n<4?port:isles[n%5];demoA.push(mkAstro(CN[n],K.randomLook(n+2.5),I,{seed:n*4.1+1}));}
  mkAstro('柏翰老師',K.fixLook({zone:'m',style:'royal',body:'std',helm:'round',hair:'none',visor:1,suit:7,trim:0,acc:'cape'}),port,{teacher:true,big:1.25,seed:3});remakeMe();})();
 
 /* ---------- 尺寸 ---------- */
@@ -6261,7 +6272,7 @@ function ready(){if(started)return;started=true;mkFlag();mkShips();if(!RM&&ships
 }
 (function waitIntro(){var it=$('#intro');if(!it||it.classList.contains('off'))return setTimeout(ready,250);var mo=new MutationObserver(function(){if(it.classList.contains('off')){mo.disconnect();setTimeout(ready,250);}});mo.observe(it,{attributes:true,attributeFilter:['class']});setTimeout(function(){if(!started){mkFlag();mkShips();}},900);})();
 /* 登入之後第一次：請他選造型；名字也跟著換 */
-var whoBtn=$('#who'),lastName='';setInterval(function(){var n=myName();if(n!==lastName){lastName=n;if(me)me.lab.el.firstChild.textContent=n;if(landed)askLook();}},700);
+var whoBtn=$('#who'),lastName='';setInterval(function(){var n=myName();if(n!==lastName){lastName=n;if(me){me.lab.el.firstChild.textContent=n;if(meCrew)crewTag(me,meCrew);}if(landed)askLook();}},700);
 function frame(now){requestAnimationFrame(frame);var rdt=Math.min((now-last)/1000,.1),dt=Math.min(rdt,.05);last=now;clock+=dt;wardTick(dt);
  var b=document.body,st=b.classList.contains('in-station'),md=b.dataset.modal,sY=scrollY;
  /* 往下捲多少，火箭就飛多少：0＝停在母港，1＝飛到原本拆解的位置 */
@@ -6361,7 +6372,7 @@ function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp
 var btn=document.createElement('button');btn.className='chip';btn.id='hrgGate';btn.type='button';btn.textContent='人力發展遊戲';btn.hidden=true;
 (function(){var snd=document.getElementById('snd'),w=document.getElementById('who');if(snd&&snd.parentNode)snd.parentNode.insertBefore(btn,snd);else if(w&&w.parentNode)w.parentNode.insertBefore(btn,w);})();
 btn.onclick=function(){start();};
-function sync(){var r=role();btn.hidden=ready||!r;if(ready){var g=document.getElementById('hrgBtn');if(g)g.hidden=!r;}if(auto&&r&&!ready&&!busy){auto=false;setTimeout(start,500);}}
+function sync(){var r=role();if(r)crew();else crewOff();btn.hidden=ready||!r;if(ready){var g=document.getElementById('hrgBtn');if(g)g.hidden=!r;}if(auto&&r&&!ready&&!busy){auto=false;setTimeout(start,500);}}
 
 /* 中間那張小卡：打通行碼、載入中、出錯都用它 */
 var CSS='#hrgAsk{position:fixed;inset:0;z-index:9000;display:grid;place-items:center;padding:1rem;background:rgba(4,8,22,.7);-webkit-backdrop-filter:blur(18px) saturate(140%);backdrop-filter:blur(18px) saturate(140%);opacity:0;transition:opacity .22s ease}#hrgAsk.on{opacity:1}#hrgAsk[hidden]{display:none}'+
@@ -6403,7 +6414,7 @@ function load(r){var two=!!r.b,w=two?.5:1;loading('正在打開遊戲',.04);
  }).then(function(x){loading('快好了',.97);var a=x[0],b=x[1];
   var st=document.createElement('style');st.id='hrg-css';st.textContent=a.css;document.head.appendChild(st);
   owner();run(a.packs);if(b)run(b.packs);run(a.game,'hrg-js');
-  if(!window.HRG)throw new Error('boot');ready=true;busy=false;btn.hidden=true;shut();window.HRG.open();
+  if(!window.HRG)throw new Error('boot');ready=true;busy=false;btn.hidden=true;shut();window.HRG.open();crew();
  }).catch(function(e){fail(e&&e.message==='http'?'遊戲的檔案沒有下載成功，請檢查網路':(e&&e.name==='OperationError'?'內容版本對不上，請重新整理網頁再試一次':'遊戲沒有打開，請重新整理網頁再試一次'));});}
 
 /* 遊戲紀錄存雲端：等級、名單簿、連續天數、造型。換手機、用筆電登入都接得回來。
@@ -6422,6 +6433,17 @@ window.HRG_CLOUD={db:{
 }};
 document.addEventListener('visibilitychange',function(){if(document.hidden&&ready)flush(true);});
 window.addEventListener('pagehide',function(){if(ready)flush(true);});
+
+/* 艦隊島上的玩家：有開通遊戲、而且這支手機打過通行碼（或老師）才去拿名單。一次載入只拿一次。
+   稱號的算法跟 game.js 的 lvAt／LV 一樣（第一級 2000，之後每級多 600，共 18 級），改那邊要一起改這裡 */
+var crewKey='',crewBusy=false,crewShown=false,crewFail=0,LVN=['新手業務','約訪新星','邀約好手','成交高手','王牌顧問','傳奇教練'];
+function lvOf(t){var n=0,base=0,need=2000;while(n<17&&t>=base+need){base+=need;n++;need+=600;}return n;}
+function crew(){if(!window.ISLCREW||crewBusy||crewFail>2)return;var m=me(),nm=m.name||'',code=m.tcode?'':lsG(ck());if(!nm||(!m.tcode&&!code))return;var key=nm+'|'+code;if(key===crewKey)return;crewBusy=true;
+ A.api('game_crew',{gcode:code},function(r){crewBusy=false;if((me().name||'')!==nm)return;if(!r||!r.ok||!r.crew){if(r&&r.code)crewKey=key;else crewFail++;return;}crewKey=key;crewShown=true;
+  window.ISLCREW(r.crew.map(function(c){var n=lvOf(c.total||0),ti=LVN[Math.floor(n/3)],bits=['Lv.'+(n+1)+' '+ti];if(c.mon)bits.push('這個月打了 '+c.mon+' 天');if(c.streak>1)bits.push('連續 '+c.streak+' 天');if(c.cells>=36)bits.push('名單簿全收');else if(c.rows)bits.push('名單簿收滿 '+c.rows+' 排');
+   return {n:c.n,look:c.look,self:!!c.self,tag:ti,gold:c.cells>=36,line:bits.join('・')};}));});}
+/* 登出或換成沒開通的人：把玩家人物收起來，學生不會看到上一位留下的 */
+function crewOff(){crewKey='';if(crewShown&&window.ISLCREW){crewShown=false;window.ISLCREW([]);}}
 
 window.HRGGATE={sync:sync,start:start};
 sync();
