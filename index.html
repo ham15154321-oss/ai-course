@@ -4937,7 +4937,7 @@ $('#abody').addEventListener('click',function(e){var b=e.target.closest('[data-c
  else if(k==='grole')act('game_role',{who:b.dataset.n,role:b.dataset.v},b.dataset.n+' 改成'+b.dataset.v);
  else if(k==='gcode'){if(b.dataset.arm)act('game_recode',{who:b.dataset.n},b.dataset.n+' 的通行碼換新了，舊的不能用');else{b.dataset.arm=1;b.textContent='再按一次換新';setTimeout(function(){delete b.dataset.arm;b.textContent='重發通行碼';},2600);}}
  else if(k==='gdel'){if(b.dataset.arm)act('game_del',{who:b.dataset.n},'已從遊戲名單拿掉 '+b.dataset.n);else{b.dataset.arm=1;b.textContent='再按一次確定';setTimeout(function(){delete b.dataset.arm;b.textContent='拿掉';},2600);}}
- else if(k==='gcopy'||k==='gall'){var gu=location.origin+location.pathname+'?game',gl=(AD.game&&AD.game.list)||[],gt=k==='gall'?gl.map(function(x){return x.name+'（'+x.role+'）'+x.code;}).join('\n'):(function(x){return x?x.name+' 你好，人力發展遊戲開通了\n網址：'+gu+'\n登入打你的名字：'+x.name+'\n第一次進遊戲要打通行碼：'+x.code+'\n通行碼只給你自己用，不要傳給別人':'';})(gl.filter(function(x){return x.name===b.dataset.n;})[0]);
+ else if(k==='gcopy'||k==='gall'){var gu=location.origin+location.pathname+'?game',gl=(AD.game&&AD.game.list)||[],gt=k==='gall'?gl.map(function(x){return x.name+'（'+x.role+'）'+x.code;}).join('\n'):(function(x){return x?x.name+' 你好，人力發展遊戲開通了，照這四步進去：\n\n1. 點這條網址：\n'+gu+'\n\n2. 登入打你的名字：'+x.name+'\n\n3. 跳出小視窗後，打通行碼：'+x.code+'\n\n4. 等它載入（第一次會久一點），就會進到卡牌大廳。先玩「打第一通」，3 分鐘就好\n\n之後同一支手機點開就直接進去，不用再打名字和通行碼\n通行碼只給你自己用，不要傳給別人\n卡住請截圖傳給柏翰':'';})(gl.filter(function(x){return x.name===b.dataset.n;})[0]);
   if(!gt)return;var ok=function(){C.toast(k==='gall'?'已複製全部的通行碼':'已複製，貼到 LINE 傳給他');},no=function(){window.prompt('長按全選後複製',gt);};try{navigator.clipboard.writeText(gt).then(ok,no);}catch(e){no();}}
  else if(k==='role')act('roster_role',{who:b.dataset.n,cohort:((AD.roster.filter(function(x){return x.name===b.dataset.n;})[0]||{}).cohort||AD.cohort),role:b.dataset.v},b.dataset.n+' 改成'+b.dataset.v);
  else if(k==='ms'){[].forEach.call(document.querySelectorAll('#cxMs [data-cx=ms]'),function(x){x.setAttribute('aria-pressed',String(x===b));});}
@@ -7239,7 +7239,9 @@ function refresh53(){
   leaving53=true;ready=boot53=false;
   var root=document.getElementById('hrg');
   if(root){root.inert=true;root.remove();}
-  location.reload();
+  if(cardsOnly53&&!role()&&document.body.classList.contains('cards53')){
+   busy=false;card('<h3>已登出</h3><p>請重新登入後，再從通知開啟卡牌。</p>');
+  }else location.reload();
  }
  return true;
 }
@@ -7254,7 +7256,21 @@ function check53(){
 }
 window.addEventListener('pageshow',check53);
 window.addEventListener('storage',check53);
-function sync(){if(refresh53())return;check53();var r=role();if(r)crew();else crewOff();btn.hidden=ready||!r;if(ready){var g=document.getElementById('hrgBtn');if(g)g.hidden=!r;}if(auto&&r&&!ready&&!busy){auto=false;skip28();setTimeout(start,0);}}
+// B 獨立候選。改為 false 可恢復三種身分的離開入口。
+var cardsOnly53=true;
+function only53(){return cardsOnly53&&!!role()&&!me().tcode;}
+function island53(){
+ var on=only53();
+ document.body.classList.toggle('cards53',on);
+ if(on){window.HRG_SOLO=1;if(!shown&&!busy&&!ready)auto=true;}
+}
+var shield53=document.createElement('style');
+shield53.textContent='body.cards53{background:#0a1d31!important}body.cards53>*:not(#hrg):not(#hrgAsk),body.cards53 #hrgNo,body.cards53 #hgX{display:none!important}body.cards53 #hrgAsk{background:#0a1d31!important}';
+document.head.appendChild(shield53);
+function resume53(){if(only53()){island53();if(ready&&current53())window.HRG.open();}}
+window.addEventListener('popstate',resume53);
+window.addEventListener('pageshow',resume53);
+function sync(){if(refresh53())return;check53();var r=role();island53();if(r)crew();else crewOff();btn.hidden=ready||!r;if(ready){var g=document.getElementById('hrgBtn');if(g)g.hidden=!r;}if(auto&&r&&!ready&&!busy){auto=false;skip28();setTimeout(start,0);}}
 
 /* 中間那張小卡：打通行碼、載入中、出錯都用它 */
 var CSS='#hrgAsk{position:fixed;inset:0;z-index:9000;display:grid;place-items:center;padding:1rem;background:rgba(4,8,22,.7);-webkit-backdrop-filter:blur(18px) saturate(140%);backdrop-filter:blur(18px) saturate(140%);opacity:0;transition:opacity .22s ease}#hrgAsk.on{opacity:1}#hrgAsk[hidden]{display:none}'+
@@ -7267,7 +7283,7 @@ var CSS='#hrgAsk{position:fixed;inset:0;z-index:9000;display:grid;place-items:ce
  '@media (prefers-reduced-motion:reduce){#hrgAsk,#hrgAsk .gc{transition:opacity .15s ease;transform:none}}';
 function card(html){if(!box){var s=document.createElement('style');s.textContent=CSS;document.head.appendChild(s);box=document.createElement('div');box.id='hrgAsk';box.setAttribute('role','dialog');box.setAttribute('aria-modal','true');box.setAttribute('aria-label','人力發展遊戲');document.body.appendChild(box);}
  box.innerHTML='<div class="gc">'+html+'</div>';box.hidden=false;shown=true;requestAnimationFrame(function(){if(shown)box.classList.add('on');});return box;}
-function shut(){if(!box)return;shown=false;box.classList.remove('on');var b=box;setTimeout(function(){if(!b.classList.contains('on'))b.hidden=true;},240);}
+function shut(){if(!box||(only53()&&!ready)||(leaving53&&cardsOnly53))return;shown=false;box.classList.remove('on');var b=box;setTimeout(function(){if(!b.classList.contains('on'))b.hidden=true;},240);}
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&box&&!box.hidden&&!busy)shut();});
 
 function ask(msg){var b=card('<small>第一次進來</small><h3>打你的通行碼</h3><p>柏翰給你的 6 個數字。打對一次，這支手機之後就不用再打</p><input id="hrgCode" inputmode="numeric" pattern="[0-9]*" autocomplete="off" maxlength="6" aria-label="通行碼"><div class="ge" role="alert">'+esc(msg||'')+'</div><div class="gr"><button type="button" id="hrgNo">先不要</button><button type="button" class="go" id="hrgGo">進入遊戲</button></div>');
@@ -7277,11 +7293,11 @@ function loading(t,p){if(!box||!box.querySelector('.gb'))card('<small>人力發�
 function fail(m){busy=false;var b=card('<small>人力發展遊戲</small><h3>沒有打開</h3><p>'+esc(m)+'</p><div class="gr" style="margin-top:1rem"><button type="button" id="hrgNo">關掉</button><button type="button" class="go" id="hrgGo">再試一次</button></div>');b.querySelector('#hrgNo').onclick=shut;b.querySelector('#hrgGo').onclick=function(){start();};}
 
 function start(){if(refresh53())return;if(ready){if(window.HRG)window.HRG.open();return;}if(busy)return;if(!role()){say('你的名字還沒有開通遊戲');return;}
- if(!(window.crypto&&crypto.subtle)){card('<small>人力發展遊戲</small><h3>這個瀏覽器打不開</h3><p>請用手機的 Safari 或 Chrome 開這個網址</p><div class="gr" style="margin-top:1rem"><button type="button" id="hrgNo">好</button></div>').querySelector('#hrgNo').onclick=shut;return;}
+ if(!(window.crypto&&crypto.subtle)){if(only53()){fail('請用手機的 Safari 或 Chrome 重新開啟');return;}card('<small>人力發展遊戲</small><h3>這個瀏覽器打不開</h3><p>請用手機的 Safari 或 Chrome 開這個網址</p><div class="gr" style="margin-top:1rem"><button type="button" id="hrgNo">好</button></div>').querySelector('#hrgNo').onclick=shut;return;}
  if(me().tcode){getKey('');return;}var c=lsG(ck());if(c)getKey(c);else ask('');}
 function getKey(code){if(refresh53())return;session53=identity53();busy=true;cred=code;A.api('game_key',{gcode:code},function(r){
  if(refresh53())return;
- if(!r||!r.ok){busy=false;var cd=r&&r.code;if(cd==='badcode'){lsS(ck(),'');ask(code?(r.msg||'通行碼不對'):'');}else if(cd==='off'||cd==='norole'){shut();say(r.msg);if(A.refresh)A.refresh();}else fail((r&&r.msg)||'連不上，請檢查網路');return;}
+ if(!r||!r.ok){busy=false;var cd=r&&r.code;if(cd==='badcode'){lsS(ck(),'');ask(code?(r.msg||'通行碼不對'):'');}else if(cd==='off'||cd==='norole'){if(only53())fail(r.msg||'請確認身分後重試');else shut();say(r.msg);if(A.refresh)A.refresh();}else fail((r&&r.msg)||'連不上，請檢查網路');return;}
  if(code)lsS(ck(),code);load(r);});}
 
 /* 同一台電腦換人登入：上一個人留在這台的遊戲紀錄先清掉，免得存進這個人的雲端；自己的紀錄會從雲端接回來 */
@@ -7301,6 +7317,7 @@ function load(r){var two=!!r.b,w=two?.5:1;loading('正在打開遊戲',.04);
   boot53=true;
   try{run(a.game,'hrg-js');}finally{boot53=false;}
   if(!window.HRG)throw new Error('boot');ready=true;busy=false;btn.hidden=true;close53=window.HRG.close;
+  if(only53())window.HRG.close=function(){};
   shut();window.HRG.open();crew();
   setInterval(check53,500);
   var root=document.getElementById('hrg');
