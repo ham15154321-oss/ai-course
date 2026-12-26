@@ -7225,7 +7225,36 @@ var btn=document.createElement('button');btn.className='chip';btn.id='hrgGate';b
 function skip28(){var intro=document.getElementById('intro');if(intro&&!intro.classList.contains('off'))intro.dispatchEvent(new PointerEvent('pointerdown',{bubbles:true}));}
 btn.onclick=function(){skip28();start();};
 window.addEventListener('hashchange',function(){if(/^#(?:game|hrg)(?:$|[/?&=])/i.test(location.hash)){skip28();if(ready){if(role())start();}else{auto=true;sync();}}});
-function sync(){var r=role();if(r)crew();else crewOff();btn.hidden=ready||!r;if(ready){var g=document.getElementById('hrgBtn');if(g)g.hidden=!r;}if(auto&&r&&!ready&&!busy){auto=false;skip28();setTimeout(start,0);}}
+// 驗證通過後才允許遊戲第一次繪製主管區。換帳號時不重用已載入的遊戲。
+var session53='',boot53=false,leaving53=false,close53;
+function identity53(){return JSON.stringify([me().name||'',role(),!!me().tcode]);}
+function current53(){return !!session53&&!leaving53&&session53===identity53();}
+function manager53(){
+ if(!(ready||boot53)||!current53()||role()!=='mgr'||lsG('hrg_owner')!==me().name)return false;
+ try{var player=JSON.parse(lsG('hrg_me')||'{}');return !player.name||player.name===me().name;}catch(e){return false;}
+}
+function refresh53(){
+ if(!session53||current53())return false;
+ if(!leaving53){
+  leaving53=true;ready=boot53=false;
+  var root=document.getElementById('hrg');
+  if(root){root.inert=true;root.remove();}
+  location.reload();
+ }
+ return true;
+}
+function check53(){
+ if(refresh53()||!ready)return;
+ var lobby=document.getElementById('hgLobby');
+ if(lobby&&lobby.dataset.role49==='manager'&&!manager53()){
+  var active=document.querySelector('#hrg.on');
+  if(active){close53();window.HRG.open();}
+  else{lobby.dataset.role49='staff';lobby.replaceChildren();}
+ }
+}
+window.addEventListener('pageshow',check53);
+window.addEventListener('storage',check53);
+function sync(){if(refresh53())return;check53();var r=role();if(r)crew();else crewOff();btn.hidden=ready||!r;if(ready){var g=document.getElementById('hrgBtn');if(g)g.hidden=!r;}if(auto&&r&&!ready&&!busy){auto=false;skip28();setTimeout(start,0);}}
 
 /* 中間那張小卡：打通行碼、載入中、出錯都用它 */
 var CSS='#hrgAsk{position:fixed;inset:0;z-index:9000;display:grid;place-items:center;padding:1rem;background:rgba(4,8,22,.7);-webkit-backdrop-filter:blur(18px) saturate(140%);backdrop-filter:blur(18px) saturate(140%);opacity:0;transition:opacity .22s ease}#hrgAsk.on{opacity:1}#hrgAsk[hidden]{display:none}'+
@@ -7247,10 +7276,11 @@ function ask(msg){var b=card('<small>第一次進來</small><h3>打你的通行�
 function loading(t,p){if(!box||!box.querySelector('.gb'))card('<small>人力發展遊戲</small><h3 id="hrgLt"></h3><p>第一次會久一點，之後就快了</p><div class="gb"><i></i></div>');box.querySelector('#hrgLt').textContent=t;box.querySelector('.gb i').style.width=Math.round(p*100)+'%';}
 function fail(m){busy=false;var b=card('<small>人力發展遊戲</small><h3>沒有打開</h3><p>'+esc(m)+'</p><div class="gr" style="margin-top:1rem"><button type="button" id="hrgNo">關掉</button><button type="button" class="go" id="hrgGo">再試一次</button></div>');b.querySelector('#hrgNo').onclick=shut;b.querySelector('#hrgGo').onclick=function(){start();};}
 
-function start(){if(ready){if(window.HRG)window.HRG.open();return;}if(busy)return;if(!role()){say('你的名字還沒有開通遊戲');return;}
+function start(){if(refresh53())return;if(ready){if(window.HRG)window.HRG.open();return;}if(busy)return;if(!role()){say('你的名字還沒有開通遊戲');return;}
  if(!(window.crypto&&crypto.subtle)){card('<small>人力發展遊戲</small><h3>這個瀏覽器打不開</h3><p>請用手機的 Safari 或 Chrome 開這個網址</p><div class="gr" style="margin-top:1rem"><button type="button" id="hrgNo">好</button></div>').querySelector('#hrgNo').onclick=shut;return;}
  if(me().tcode){getKey('');return;}var c=lsG(ck());if(c)getKey(c);else ask('');}
-function getKey(code){busy=true;cred=code;A.api('game_key',{gcode:code},function(r){
+function getKey(code){if(refresh53())return;session53=identity53();busy=true;cred=code;A.api('game_key',{gcode:code},function(r){
+ if(refresh53())return;
  if(!r||!r.ok){busy=false;var cd=r&&r.code;if(cd==='badcode'){lsS(ck(),'');ask(code?(r.msg||'通行碼不對'):'');}else if(cd==='off'||cd==='norole'){shut();say(r.msg);if(A.refresh)A.refresh();}else fail((r&&r.msg)||'連不上，請檢查網路');return;}
  if(code)lsS(ck(),code);load(r);});}
 
@@ -7266,8 +7296,18 @@ function load(r){var two=!!r.b,w=two?.5:1;loading('正在打開遊戲',.04);
   if(!two)return [a,null];return grab('hrg-b.bin?v='+BUILD,function(p){loading('正在打開遊戲',.04+.9*(w+p*w));}).then(function(buf){return open1(buf,r.b);}).then(function(b){return [a,b];});
  }).then(function(x){loading('快好了',.97);var a=x[0],b=x[1];
   var st=document.createElement('style');st.id='hrg-css';st.textContent=a.css;document.head.appendChild(st);
-  owner();run(a.packs);if(b)run(b.packs);run(a.game,'hrg-js');
-  if(!window.HRG)throw new Error('boot');ready=true;busy=false;btn.hidden=true;shut();window.HRG.open();crew();
+  if(refresh53())return;
+  owner();run(a.packs);if(b)run(b.packs);
+  boot53=true;
+  try{run(a.game,'hrg-js');}finally{boot53=false;}
+  if(!window.HRG)throw new Error('boot');ready=true;busy=false;btn.hidden=true;close53=window.HRG.close;
+  shut();window.HRG.open();crew();
+  setInterval(check53,500);
+  var root=document.getElementById('hrg');
+  if(root){
+   if(root.animate)root.animate([{opacity:0},{opacity:1}],{duration:160});
+   new MutationObserver(check53).observe(root,{childList:true,subtree:true});
+  }
  }).catch(function(e){fail(e&&e.message==='http'?'遊戲的檔案沒有下載成功，請檢查網路':(e&&e.name==='OperationError'?'內容版本對不上，請重新整理網頁再試一次':'遊戲沒有打開，請重新整理網頁再試一次'));});}
 
 /* 遊戲紀錄存雲端：等級、名單簿、連續天數、造型。換手機、用筆電登入都接得回來。
@@ -7276,7 +7316,7 @@ function load(r){var two=!!r.b,w=two?.5:1;loading('正在打開遊戲',.04);
 function local28(k){return /^(?:hrg_sheet_|hrg_(?:daily_pack|daily_v1|daily_kb_v1|daily_who|me)$)/.test(k);}
 var cred='',pend={},waiters=[],ft=0,sending=false;
 function slim(k,v){if(k==='hrg_me'&&v&&v.length>30000){try{var o=JSON.parse(v);delete o.photo;return JSON.stringify(o);}catch(e){}}return v;}
-function flush(keep){clearTimeout(ft);ft=0;if(sending&&!keep)return;var items=pend,ws=waiters;if(!Object.keys(items).length)return;pend={};waiters=[];
+function flush(keep){if(!current53())return;clearTimeout(ft);ft=0;if(sending&&!keep)return;var items=pend,ws=waiters;if(!Object.keys(items).length)return;pend={};waiters=[];
  var done=function(r){sending=false;if(!r||!r.ok){for(var k in items)if(!pend[k])pend[k]=items[k];}ws.forEach(function(f){f();});if(Object.keys(pend).length&&!ft)ft=setTimeout(flush,r&&r.ok?1500:15000);};
  var m=me(),api=(window.SITE_CONFIG||{}).api;
  if(keep&&api){var d={action:'game_save',name:m.name,gcode:cred,items:items};if(m.tcode)d.tcode=m.tcode;try{fetch(api,{method:'POST',keepalive:true,headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(d)});}catch(e){}ws.forEach(function(f){f();});return;}
@@ -7299,7 +7339,7 @@ function crew(){if(!window.ISLCREW||crewBusy||crewFail>2)return;var m=me(),nm=m.
 /* 登出或換成沒開通的人：把玩家人物收起來，學生不會看到上一位留下的 */
 function crewOff(){crewKey='';if(crewShown&&window.ISLCREW){crewShown=false;window.ISLCREW([]);}}
 
-window.HRGGATE={sync:sync,start:start,manager29:function(){return ready&&role()==='mgr'&&lsG("hrg_owner")===me().name;},allowed28:function(){return ready&&!!role()&&lsG("hrg_owner")===me().name;}};
+window.HRGGATE={sync:sync,start:start,manager29:manager53,allowed28:function(){return ready&&!!role()&&lsG("hrg_owner")===me().name;}};
 sync();
 })();
 
