@@ -218,6 +218,23 @@ body.voteonly{background:radial-gradient(900px 500px at 50% -10%,#1b2556 0,trans
 </style>
 </head>
 <body>
+<style>
+/* 12/26：太空島還沒啟用，?game 網址只給登入和卡牌。老師、不在名單上的人登入後才放行太空島 */
+body.gm24{background:#0a1d31;overflow:hidden}
+body.gm24>*:not(#login):not(#hrg):not(#hrgAsk):not(#toast):not(script):not(style){display:none!important}
+body.gm24>#login{background:#0a1d31;backdrop-filter:none;-webkit-backdrop-filter:none}
+body.gm24::before{content:"正在打開卡牌";position:fixed;inset:0;display:grid;place-items:center;color:#dbe6ff;font-weight:800;font-size:1.05rem}
+</style>
+<script>
+(function(){if(!/[?&]game\b/.test(location.search))return;var c=document.body.classList,since=0;c.add('gm24');
+ var t=setInterval(function(){var A=window.APP;if(!A||!A.me)return;var m=A.me()||{},w=A.who()||{};
+  if(!m.name){since=0;return;}
+  if(!m.tcode&&w.game){if(c.contains('cards53')){c.remove('gm24');clearInterval(t);}return;}
+  if(!since)since=Date.now();
+  /* 老師、後台說不在名單上、或等 12 秒還沒回應：放行原本的首頁 */
+  if(m.tcode||w.game===''||Date.now()-since>12000){c.remove('gm24');clearInterval(t);dispatchEvent(new Event('resize'));}
+ },120);})();
+</script>
 <script>
 /* ===== 設定：接上雲端時，把 Apps Script 部署後的網址貼在 api 的引號裡 ===== */
 window.SITE_CONFIG={api:'https://script.google.com/macros/s/AKfycbwKLFyBjzDlG6-Dm9PhR3XwYYW0FIkJgN2JO1LK8ugRsELl-HhGrJXYovhXQtRsrWoBgw/exec'};window.ISL_PROD=1;
@@ -7120,7 +7137,9 @@ function ready(){if(started)return;started=true;mkFlag();mkShips();if(!RM&&ships
 (function waitIntro(){var it=$('#intro');if(!it||it.classList.contains('off'))return setTimeout(ready,250);var mo=new MutationObserver(function(){if(it.classList.contains('off')){mo.disconnect();setTimeout(ready,250);}});mo.observe(it,{attributes:true,attributeFilter:['class']});setTimeout(function(){if(!started){mkFlag();mkShips();}},900);})();
 /* 登入之後第一次：請他選造型；名字也跟著換 */
 var whoBtn=$('#who'),lastName='';setInterval(function(){var n=myName();if(n!==lastName){lastName=n;if(me){me.lab.el.firstChild.textContent=n;if(meCrew)crewTag(me,meCrew);}if(landed)askLook();}},700);
-function frame(now){requestAnimationFrame(frame);var rdt=Math.min((now-last)/1000,.1),dt=Math.min(rdt,.05);last=now;clock+=dt;wardTick(dt);
+/* 12/26：看不到太空島的時候就不重畫（卡牌開著、?game 登入中、名單上的人），手機才不會頓；離開卡牌會恢復 */
+function hgStop(){var b=document.body;return b.dataset.modal==='hrg'||b.classList.contains('gm24')||b.classList.contains('cards53');}
+function frame(now){requestAnimationFrame(frame);if(hgStop()){last=now;return;}var rdt=Math.min((now-last)/1000,.1),dt=Math.min(rdt,.05);last=now;clock+=dt;wardTick(dt);
  var b=document.body,st=b.classList.contains('in-station'),md=b.dataset.modal,sY=scrollY;
  /* 往下捲多少，火箭就飛多少：0＝停在母港，1＝飛到原本拆解的位置 */
  var uT=Math.max(0,Math.min(1,(sY-H*.06)/(H*1.2)));if(RM){var want=uT>.5?1:0;if(want!==rmU&&!rmP){rmP=true;b.classList.add('islrmfade');setTimeout(function(){rmU=want;setTimeout(function(){b.classList.remove('islrmfade');rmP=false;},90);},210);}uT=rmU;}
