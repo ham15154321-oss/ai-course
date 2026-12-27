@@ -11,8 +11,6 @@
 #hrg[data-view=lux] .orbit62[hidden],#hrg[data-view=lux] .orbit62 [hidden]{display:none}
 #hrg[data-view=lux][data-room=duel] .orbit62{height:min(15dvh,138px)}
 #hrg[data-view=lux] .assist62{position:relative;display:block;margin:6px 0 4px auto;z-index:2;font-size:14px;min-height:44px;border:1px solid var(--rim);border-radius:16px;color:var(--ice);background:var(--glass);padding:6px 12px}
-#hrg[data-view=lux] .soft62{padding:12px;background:var(--glass);color:var(--ice);position:absolute;inset:12% auto auto 5%;z-index:999;border-radius:var(--radius)}
-#hrg[data-view=lux] .soft62 button{min-height:44px;font:inherit}
 #hrg[data-view=lux] .hg-scr :where(p,button){font-size:max(13px,1rem)}
 @media(min-width:1200px){#hrg[data-view=lux] :is(.jump49,.gd-tabs) button{min-height:52px;font-size:20px}}
 @media(prefers-reduced-motion:no-preference){#hrg[data-view=lux] .hg-sleeve:has(.hc.flip){animation:launch62 .41s ease-out}
@@ -42,21 +40,10 @@
  #hrg[data-view=lux][data-th=day] #hgLobby .orbit62{background:radial-gradient(ellipse at 52% 42%,#fffaf0 0%,#d2ecfa 54%,#a5c9e3)}
 #hrg[data-view=lux][data-th=day] #hgLobby .orbit62:before{background:none}
 #hrg[data-view=lux][data-th=day] #hgLobby .orbit62 video{opacity:.13;mix-blend-mode:screen}
-@media(min-width:1101px){
- #hrg[data-view=lux][data-room=duel] .orbit62{height:clamp(246px,28dvh,264px);margin-block:0 8px}
-}
 @media(max-width:760px){
  #hrg[data-view=lux] :is(#hgPhone .hg-wrap:has(#hgDB),#hgBattle .hg-wrap){box-sizing:border-box;padding-inline:16px;max-width:100%}
 }
 
-@media(min-width:1101px){
- #hrg[data-view=lux] #hgBattle .hg-wrap:has(#hgTbl):has(#hgClk){display:grid;grid-template-columns:minmax(0,1fr) minmax(224px,24%);column-gap:14px}
- #hrg[data-view=lux] #hgBattle .hg-wrap:has(#hgClk)>:is(.hg-row,.orbit62,#hgInfo){grid-column:1/-1}
- #hrg[data-view=lux] #hgBattle .hg-wrap:has(#hgClk)>.hg-3d{grid-area:3/1;min-width:0}
- #hrg[data-view=lux] #hgBattle .hg-wrap:has(#hgClk)>#hgStage{grid-area:3/2;align-self:center;padding:6px}
- #hrg[data-view=lux] #hgBattle .hg-wrap:has(#hgClk)>#hgStage .hg-phase{margin-top:0}
-}
-@media(max-width:420px){#hrg[data-view=lux] #hgBattle .hg-wrap:has(#hgTbl) .hg-3d{zoom:.9}}
 
 #hrg .ridge67{display:none}
 @media(min-width:761px){
@@ -71,3 +58,328 @@
 #hrg .orbit62 canvas{position:relative;z-index:1}
 #hrg[data-view=lux][data-room=ringing] .orbit62{height:min(29dvh,266px)}
 @media(prefers-reduced-motion:reduce){#hrg[data-view=lux] .orbit62{animation:none}}
+#hrg[data-view=lux] #hgBattle .hg-wrap:has(#hgJ){display:flex;flex-direction:column}
+#hrg[data-view=lux] #hgBattle .hg-wrap:has(#hgJ) #hgStage{order:2}
+#hrg[data-view=lux] #hgBattle .hg-wrap:has(#hgJ) :is(.hg-3d,#hgInfo){order:3}
+#hrg[data-view=lux] #hgBattle .hg-wrap:has(#hgJ) #hgCo{order:5}
+#hrg[data-view=lux] #hgBattle .hg-wrap:has(#hgJ) #hgStage{display:flex;flex-direction:column}
+#hrg[data-view=lux] #hgBattle .hg-wrap:has(#hgJ) #hgStage>.hg-row{order:4}
+#hrg[data-view=lux] #hgBattle .hg-wrap:has(#hgJ) #hgStage>.hg-vote{order:3}
+#hrg[data-view=lux] #hgBattle .hg-wrap:has(#hgJ) #hgStage .hg-jr{padding:6px;margin:3px}
+#hrg[data-view=lux] #hgBattle .hg-wrap:has(#hgJ) #hgStage .hg-cap{margin:3px!important}
+#hrg[data-view=lux] #hgBattle .hg-wrap:has(#hgPL)>.orbit62{height:min(13dvh,132px)}
+#hrg[data-view=lux] #hgBattle .hg-wrap:has(#hgPL){padding:10px;position:relative}
+#hrg[data-view=lux] #hgBattle .hg-wrap:has(#hgPL)>.hg-row:last-of-type{position:sticky;bottom:4px;z-index:3;pointer-events:none}
+#hrg[data-view=lux] #hgBattle #hgGo{pointer-events:auto}
+
+@media(min-width:901px){
+ #hrg[data-view=lux] #hgPhone .hg-ph.review60{max-width:1080px;margin:clamp(6px,5dvh,58px) auto 0}
+ #hrg[data-view=lux] #hgPhone .review60 .hg-opt{padding-block:clamp(10px,1.9dvh,22px)}
+}
+
+#hrg[data-view=lux] #hgBattle #hgTbl.flat .hc:not(.flip) .bk{visibility:hidden}
+#hrg[data-view=lux] #hgBattle #hgTbl.flat .hc:not(.flip) .fc{backface-visibility:visible;-webkit-backface-visibility:visible}
+#hrg[data-view=lux] #hgBattle #hgTbl.flat .hc:not(.flip){transform:none}
+#hrg[data-view=lux] #hgBattle .hg-wrap:has(#hgJ) .hg-3d{order:6}
+#hrg[data-view=lux] #hgBattle .hg-wrap:has(#hgJ) #hgInfo{order:7;display:block}
+
+#hrg[data-view=lux] .hg-ans .ax-in>.hg-row:has(#hgAnsNx){position:sticky;bottom:0;z-index:3;padding:6px;border-radius:14px;background:var(--glass);box-shadow:var(--glow)}
+#hrg[data-view=lux] .hg-ans .ax-tap{position:relative;margin-top:5px}
+#hrg[data-view=lux] .hg-ans .ax-in>.hg-row:has(#hgAnsNx) button{font-size:clamp(14px,1.15vw,19px);padding:5px 9px;min-height:44px}
+#hrg[data-view=lux] .hg-ans .ax:not(.on){display:none}
+#hrg[data-view=lux] #hgBattle .hg-wrap:has(#hgJ) #hgStage>.hg-row:has(#hgNx),#hrg[data-view=lux] #hgBattle .hg-res>.hg-row:has(#hgRe){position:sticky;bottom:0;background:var(--glass);border-radius:14px;z-index:3;padding:4px;gap:5px;margin:4px auto!important}
+#hrg[data-view=lux] #hgBattle .hg-wrap:has(#hgJ) #hgStage>.hg-row button,#hrg[data-view=lux] #hgBattle .hg-res>.hg-row button{min-height:44px;padding:4px 10px;font-size:clamp(14px,1.12vw,19px)}
+#hrg[data-view=lux] #hgBattle .hg-vote{padding:5px 10px;margin:3px auto}
+#hrg[data-view=lux] #hgBattle .hg-vote :is(h4,.vr){margin:2px auto}
+#hrg[data-view=lux] #hgBattle .hg-vote .vr b{flex-basis:auto}
+#hrg[data-view=lux] #hgBattle #hgJ .hg-jr .cks button{font-size:clamp(13px,1.15vw,18px);padding:4px 7px;min-height:44px}
+#hrg[data-view=lux] #hgBattle .hg-wrap:has(#hgJ) #hgStage>.hg-row:has(#hgNx){order:1}
+#hrg[data-view=lux] #hgBattle .hg-wrap:has(#hgJ) #hgStage>.hg-vote{order:0}
+#hrg[data-view=lux] #hgBattle .hg-res .hg-awards{gap:5px;margin-top:6px}
+#hrg[data-view=lux] #hgBattle .hg-res .hg-aw{padding:6px}
+#hrg[data-view=lux] #hgBattle .hg-res .hg-big{font-size:clamp(24px,3vw,48px)}
+@media(max-width:600px){
+ #hrg[data-view=lux] #hgBattle #hgJ .hg-jr{display:grid;grid-template-columns:34px minmax(0,1fr) 26px;gap:6px}
+ #hrg[data-view=lux] #hgBattle #hgJ .hg-jr .cks{gap:3px}
+ #hrg[data-view=lux] #hgBattle #hgJ .hg-jr .cks button{padding:3px 5px}
+ #hrg[data-view=lux] #hgBattle .hg-wrap:has(#hgJ) #hgStage>.hg-row button{padding:3px 6px;font-size:13px}
+}
+
+#hrg[data-view=lux] #hgPhone .hg-res:has(#hgAgain){display:flex;flex-direction:column}
+#hrg[data-view=lux] #hgPhone .hg-res:has(#hgAgain)>.hg-act{order:-1;margin:0 0 10px;padding:5px;gap:6px;border-radius:16px;align-self:center;max-width:100%}
+#hrg[data-view=lux] #hgPhone .hg-res:has(#hgAgain)>:is(.hg-kick,.hg-big){order:-2}
+#hrg[data-view=lux] #hgPhone .hg-res .hg-act button{font-size:clamp(14px,1.15vw,20px);padding:5px 10px;min-height:44px}
+#hrg[data-view=lux][data-room=result] #hgPhone>.orbit62{height:min(17dvh,162px)}
+
+#hrg[data-view=lux] #hgBattle #hgTbl .hc .nm{font-size:max(8px,9.5cqw)}
+#hrg[data-view=lux] #hgBattle #hgTbl .hc.p .nm{font-size:max(8px,10cqw)}
+
+@media(min-width:901px){
+}
+@media(max-width:900px){
+}
+
+@media(max-width:600px){
+ #hrg[data-view=lux] #hgBattle #hgJ .hg-jr .tot{grid-column:3;grid-row:1;min-width:0;font-size:19px}
+ #hrg[data-view=lux] #hgBattle #hgJ .hg-jr .cks{display:grid;grid-template-columns:1fr 1fr .78fr}
+ #hrg[data-view=lux] #hgBattle #hgJ .hg-jr .cks button{padding-inline:1px;white-space:normal;font-size:13px}
+}
+
+#hrg[data-view=lux] #hgPhone .hg-wrap:has(#hgDB){position:relative;padding-block:10px}
+#hrg[data-view=lux] #hgPhone .hg-deal:has(#hgDB){padding:7px 0;min-height:0}
+#hrg[data-view=lux] #hgPhone #hgDB .hc{width:clamp(108px,18dvh,166px)}
+#hrg[data-view=lux] #hgPhone .hg-wrap:has(#hgDB) .assist62{margin:0 auto;min-height:34px;padding:3px 10px}
+#hrg[data-view=lux] #hgPhone .hg-wrap:has(#hgDB) :is(.hg-h,#hgDealC,#hgReg29){margin-block:3px}
+@media(min-width:901px) and (max-height:800px){
+ #hrg[data-view=lux] #hgPhone .hg-wrap:has(#hgDB){display:grid;grid-template-columns:31% 1fr;align-items:center;gap:4px 16px}
+ #hrg[data-view=lux] #hgPhone .hg-wrap:has(#hgDB)>:is(.hg-kick,.hg-h,#hgDealGo){grid-column:1/-1}
+ #hrg[data-view=lux] #hgPhone .hg-wrap:has(#hgDB)>.hg-deal{grid-column:1;grid-row:3/6}
+ #hrg[data-view=lux] #hgPhone .hg-wrap:has(#hgDB)>.assist62{grid-column:1;grid-row:6}
+ #hrg[data-view=lux] #hgPhone .hg-wrap:has(#hgDB)>:is(#hgDealC,#hgReg29,.hg-pm){grid-column:2}
+}
+
+/* On WebKit a composited back can remain visible after the flip. */
+#hrg[data-view=lux] #hgPhone #hgDB.flat .hc:not(.flip) .bk{visibility:hidden}
+#hrg[data-view=lux] #hgPhone #hgDB.flat .hc:not(.flip) .fc{backface-visibility:visible;-webkit-backface-visibility:visible;transform:none}
+#hrg[data-view=lux] #hgPhone #hgDB.flat .hc:not(.flip){transform:none}
+#hrg[data-view=lux] #hgPhone .review60 .hg-opt.fade{opacity:.8}
+#hrg[data-view=lux] #hgPhone.on:has(.review60){display:flex;flex-direction:column}
+#hrg[data-view=lux] #hgPhone .hg-wrap.review60{width:100%;flex:none;margin-block:auto;box-sizing:border-box;padding-block:clamp(10px,2.1dvh,24px)}
+#hrg[data-view=lux] #hgPhone .review60 .hg-opts{gap:10px}
+@media(min-width:901px){
+ #hrg[data-view=lux] #hgPhone .review60 #hgWhy{font-size:clamp(17px,1.27vw,23px);padding:clamp(13px,2.3dvh,24px)}
+ #hrg[data-view=lux] #hgPhone .review60 .hg-opt{margin:0;width:100%}
+}
+
+/* Leave the feedback action unobstructed while the points rise. */
+#hrg[data-view=lux][data-room=call]>.hg-prize{left:36%!important;font-size:clamp(20px,2vw,32px)}
+
+/* Keep the core battle flow. The canvas must never set the grid for cards or turns. */
+#hrg[data-view=lux] #hgBattle .hg-3d:has(#hgTbl){position:relative}
+#hrg[data-view=lux] #hgBattle .hg-3d>.assist62{position:absolute;right:0;bottom:0;min-height:34px;margin:0;padding:3px 8px;font-size:12px}
+@media(max-height:700px){
+}
+@media(max-width:600px){
+ #hrg[data-view=lux] #hgBattle .hg-3d>.assist62{max-width:18%;padding:3px}
+}
+
+@media(min-width:940px){
+#hrg[data-view=lux] #hgBattle .hg-wrap:has(#hgClk){position:relative}
+}
+
+@media(min-width:940px) and (max-height:760px){
+ #hrg[data-view=lux] #hgBattle #hgStage .hg-ctl:has(#hgNx){position:sticky;bottom:5px;z-index:6;background:var(--panel);backdrop-filter:blur(14px)}
+}
+
+@media(min-width:901px) and (max-height:800px){
+ #hrg[data-view=lux] #hgPhone .hg-ph:not(.review60) .hg-bdw{max-width:clamp(255px,calc(170dvh - 790px),490px);padding-block:0}
+ #hrg[data-view=lux] #hgPhone .hg-ph:not(.review60) .hg-cust .hc{width:86px}
+ #hrg[data-view=lux] #hgPhone .hg-ph:not(.review60) #hgOpts{gap:7px}
+ #hrg[data-view=lux] #hgPhone .hg-ph:not(.review60) #hgOpts .hg-opt{margin:0;padding-block:8px}
+ #hrg[data-view=lux] #hgPhone .hg-ph:not(.review60){padding-top:4px}
+}
+
+#hrg[data-view=lux] #hgBattle .hg-res:has(#hgRe){padding-top:6px}
+
+
+#hrg[data-view=lux]:is([data-room=duel],[data-room=award]) #hgBattle.on{--tone:#7ac0ff;--paper:#172433;--sheet:#203245;--line:#35495c;--text:#eff6ff;--au:var(--tone);background:#101c29;color:var(--text);padding:6px 12px}
+#hrg[data-th=day]#hrg[data-view=lux]:is([data-room=duel],[data-room=award]) #hgBattle.on{--tone:#155ec4;--paper:#fff;--sheet:#f2f6fa;--line:#dce4ee;--text:#172a41;background:#edf2f8}
+#hrg[data-view=lux]:is([data-room=duel],[data-room=award]) #hgBattle .hg-wrap{max-width:min(96vw,1560px);width:100%;margin:auto;padding:clamp(8px,1.6vh,24px);background:var(--paper);border-radius:22px;box-shadow:0 9px 40px #09254310}
+#hrg[data-view=lux]:is([data-room=duel],[data-room=award]) #hgBattle .desk72{font:500 clamp(15px,1.18vw,22px)/1.4 system-ui;color:var(--text);margin:4px auto;width:100%;order:1}
+#hrg[data-view=lux]:is([data-room=duel],[data-room=award]) #hgBattle .people72{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+#hrg[data-view=lux]:is([data-room=duel],[data-room=award]) #hgBattle .person72{display:flex;align-items:center;gap:9px;border:1px solid var(--line);background:var(--sheet);border-radius:40px;padding:4px 16px 4px 5px;transition:opacity .25s}
+#hrg[data-view=lux]:is([data-room=duel],[data-room=award]) #hgBattle .active72{color:var(--tone);border-color:var(--tone)}
+#hrg[data-view=lux]:is([data-room=duel],[data-room=award]) #hgBattle .dim72{opacity:.58}
+#hrg[data-view=lux]:is([data-room=duel],[data-room=award]) #hgBattle .avatar72{width:clamp(34px,4.6vh,56px);aspect-ratio:1;border-radius:50%;position:relative;background:var(--paper);display:grid;place-items:center}
+#hrg[data-view=lux]:is([data-room=duel],[data-room=award]) #hgBattle .avatar72 img{width:100%;border-radius:50%}
+#hrg[data-view=lux]:is([data-room=duel],[data-room=award]) #hgBattle .score72{font-variant-numeric:tabular-nums;color:var(--tone)}
+#hrg[data-view=lux]:is([data-room=duel],[data-room=award]) #hgBattle .dots72{display:flex;gap:4px}
+#hrg[data-view=lux]:is([data-room=duel],[data-room=award]) #hgBattle .dots72 i{width:10px;height:10px;border-radius:50%;border:1px solid currentColor}
+#hrg[data-view=lux]:is([data-room=duel],[data-room=award]) #hgBattle .ok72{background:var(--tone);color:var(--tone)}
+#hrg[data-view=lux]:is([data-room=duel],[data-room=award]) #hgBattle .desk72:has(.dots72) .person72:has(.dots72){border-color:var(--tone)}
+#hrg[data-view=lux]:is([data-room=duel],[data-room=award]) #hgBattle .panel72{animation:enter72 .32s ease-out;max-width:1220px;margin:10px auto;background:var(--sheet);border:1px solid var(--line);border-radius:16px;overflow:hidden;backdrop-filter:blur(14px)}
+#hrg[data-view=lux]:is([data-room=duel],[data-room=award]) #hgBattle .panel72 table{border-collapse:collapse;width:100%;font:inherit;text-align:center;color:inherit}
+#hrg[data-view=lux]:is([data-room=duel],[data-room=award]) #hgBattle .panel72 :is(th,td){padding:clamp(5px,1.2vh,16px) 7px;text-align:center}
+#hrg[data-view=lux]:is([data-room=duel],[data-room=award]) #hgBattle .panel72 td,#hrg[data-view=lux]:is([data-room=duel],[data-room=award]) #hgBattle .panel72 tbody th{border-top:1px solid var(--line);font-weight:600;font-variant-numeric:tabular-nums}
+#hrg[data-view=lux]:is([data-room=duel],[data-room=award]) #hgBattle .panel72 thead{font-size:.9em}
+#hrg[data-view=lux]:is([data-room=duel],[data-room=award]) #hgBattle .weak72{background:color-mix(in srgb,var(--tone) 13%,var(--sheet));color:var(--tone);text-decoration:underline;text-underline-offset:4px}
+#hrg[data-view=lux]:is([data-room=duel],[data-room=award]) #hgBattle .yes72{color:var(--tone)}
+#hrg[data-view=lux]:is([data-room=duel],[data-room=award]) #hgBattle .demo72{padding:10px 20px}
+#hrg[data-view=lux]:is([data-room=duel],[data-room=award]) #hgBattle .demo72:empty{padding:0}
+#hrg[data-view=lux]:is([data-room=duel],[data-room=award]) #hgBattle .hg-turns,#hrg[data-view=lux]:is([data-room=duel],[data-room=award]) #hgBattle .hg-wrap:has([data-view=round])>.hg-3d{display:none}
+#hrg[data-view=lux]:is([data-room=duel],[data-room=award]) #hgBattle #hgTbl{padding:6px 0;gap:1.5vw}
+#hrg[data-view=lux]:is([data-room=duel],[data-room=award]) #hgBattle #hgTbl.flat .hc{width:min(16vw,20vh,218px)}
+#hrg[data-view=lux]:is([data-room=duel],[data-room=award]) #hgBattle #hgInfo .hg-quote{font-size:clamp(24px,2vw,40px);margin:8px auto;color:var(--text);line-height:1.28}
+#hrg[data-view=lux]:is([data-room=duel],[data-room=award]) #hgBattle #hgInfo .hg-info{margin:3px auto;gap:6px;max-width:100%}
+#hrg[data-view=lux]:is([data-room=duel],[data-room=award]) #hgBattle #hgInfo .hg-info>div,#hrg[data-view=lux]:is([data-room=duel],[data-room=award]) #hgBattle #hgStage .hg-steps div{background:var(--sheet);border-color:var(--line);color:var(--text);font-size:clamp(14px,1.08vw,21px);padding:6px 10px;line-height:1.4}
+#hrg[data-view=lux]:is([data-room=duel],[data-room=award]) #hgBattle #hgStage .hg-steps{max-width:100%}
+#hrg[data-view=lux]:is([data-room=duel],[data-room=award]) #hgBattle #hgStage :is(.hg-clock,.hg-phase,.hg-steps,.hg-ctl,.hg-keys,.hg-ask){margin:4px auto!important}
+#hrg[data-view=lux]:is([data-room=duel],[data-room=award]) #hgBattle #hgStage .hg-clock{font-size:clamp(34px,5vh,58px);line-height:1}
+#hrg[data-view=lux]:is([data-room=duel],[data-room=award]) #hgBattle #hgStage .hg-ctl{padding-block:4px;gap:6px}
+#hrg[data-view=lux]:is([data-room=duel],[data-room=award]) #hgBattle #hgStage .hg-ctl button{padding:7px 13px;font-size:clamp(15px,1.2vw,23px);min-height:42px}
+#hrg[data-view=lux]:is([data-room=duel],[data-room=award]) #hgBattle :is(#hgStage,.hg-res) .hg-btn:not(.gh){background:var(--tone);color:var(--paper);box-shadow:none}
+#hrg[data-view=lux]:is([data-room=duel],[data-room=award]) #hgBattle #hgStage:has(#hgRvA),#hrg[data-view=lux]:is([data-room=duel],[data-room=award]) #hgBattle #hgStage .hg-ctl{background:var(--paper);box-shadow:none}
+#hrg[data-view=lux]:is([data-room=duel],[data-room=award]) #hgBattle .hg-res :is(.hg-big,.hg-aw,.hg-ava){animation:none!important;transform:none!important;opacity:1}
+#hrg[data-view=lux]:is([data-room=duel],[data-room=award]) #hgBattle .hg-res .hg-big{font-size:22px;margin:3px}
+#hrg[data-view=lux]:is([data-room=duel],[data-room=award]) #hgBattle .hg-res .hg-aw{background:var(--sheet);border-color:var(--line);box-shadow:none}
+#hrg[data-view=lux]:is([data-room=duel],[data-room=award]) #hgBattle .hg-res>.hg-row:last-child{margin-top:6px!important}
+#hrg[data-view=lux]:is([data-room=duel],[data-room=award]) #hgBattle .hg-res :is(.hg-full,.hg-miss,.hg-cap){margin-block:4px!important;padding:2px}
+@keyframes enter72{from{opacity:0;transform:translateY(10px)}}
+@keyframes listen72{50%{transform:translateY(2px)}}
+@keyframes voice72{50%{box-shadow:0 0 0 4px color-mix(in srgb,var(--tone) 30%,transparent)}}
+@keyframes clap72{50%{transform:scale(.9)}}
+@media(prefers-reduced-motion:no-preference){
+#hrg[data-view=lux]:is([data-room=duel],[data-room=award]) #hgBattle [data-action=listen] img{animation:listen72 3s ease-in-out infinite}
+#hrg[data-view=lux]:is([data-room=duel],[data-room=award]) #hgBattle [data-action=think] img{transform:rotate(-6deg);transition:transform .4s}
+#hrg[data-view=lux]:is([data-room=duel],[data-room=award]) #hgBattle [data-action=talk] .avatar72{animation:voice72 1.4s ease-in-out infinite}
+#hrg[data-view=lux]:is([data-room=duel],[data-room=award]) #hgBattle [data-action=clap] .avatar72:after{content:"👏";position:absolute;bottom:-2px;right:-4px;font-size:15px;animation:clap72 .8s ease-in-out 3}
+}
+@media(prefers-reduced-motion:reduce){#hrg[data-view=lux]:is([data-room=duel],[data-room=award]) #hgBattle *{animation:none!important;transition:none!important}#hrg[data-view=lux]:is([data-room=duel],[data-room=award]) #hgBattle .panel72{animation:fade72 .25s!important}}
+@keyframes fade72{from{opacity:0}}
+@media(min-width:900px){
+#hrg[data-view=lux]:is([data-room=duel],[data-room=award]) #hgBattle .hg-wrap:has(#hgTbl.flat):not(:has(#hgJ)){display:grid;grid-template-columns:44% 1fr;align-items:center;gap:5px 16px}
+#hrg[data-view=lux]:is([data-room=duel],[data-room=award]) #hgBattle .hg-wrap:has(#hgTbl.flat)>:is(.hg-row,.desk72,#hgStage){grid-column:1/-1;order:0}
+#hrg[data-view=lux]:is([data-room=duel],[data-room=award]) #hgBattle #hgTbl.flat .hc{width:min(12vw,21vh,225px)}
+#hrg[data-view=lux]:is([data-room=duel],[data-room=award]) #hgBattle #hgInfo .hg-info{display:grid;grid-template-columns:repeat(3,1fr)}
+#hrg[data-view=lux]:is([data-room=duel],[data-room=award]) #hgBattle #hgInfo .hg-cap{margin:2px!important}
+#hrg[data-view=lux]:is([data-room=duel],[data-room=award]) #hgBattle .hg-3d>.assist62{position:static;display:block;margin:0 auto;padding:2px 8px}
+#hrg[data-view=lux]:is([data-room=duel],[data-room=award]) #hgBattle .hg-wrap:has(#hgJ) #hgTbl .hc{width:min(8vw,12vh)}
+}
+@media(max-width:760px){
+#hrg[data-view=lux]:is([data-room=duel],[data-room=award]) #hgBattle.on{padding:4px}
+#hrg[data-view=lux]:is([data-room=duel],[data-room=award]) #hgBattle .hg-wrap{max-width:100%;padding:8px!important}
+#hrg[data-view=lux]:is([data-room=duel],[data-room=award]) #hgBattle .people72{gap:4px}
+#hrg[data-view=lux]:is([data-room=duel],[data-room=award]) #hgBattle .person72{font-size:13px;padding:3px 8px 3px 3px;gap:4px}
+#hrg[data-view=lux]:is([data-room=duel],[data-room=award]) #hgBattle .panel72 :is(table,tbody,tr){display:block}
+#hrg[data-view=lux]:is([data-room=duel],[data-room=award]) #hgBattle .panel72 thead{display:none}
+#hrg[data-view=lux]:is([data-room=duel],[data-room=award]) #hgBattle .panel72 tbody :is(td,th){display:flex;justify-content:space-between;padding:3px 14px;border:0}
+#hrg[data-view=lux]:is([data-room=duel],[data-room=award]) #hgBattle .panel72 tbody th{background:var(--paper);padding-block:7px}
+#hrg[data-view=lux]:is([data-room=duel],[data-room=award]) #hgBattle .panel72 td:before{content:attr(data-label);font-weight:400}
+#hrg[data-view=lux]:is([data-room=duel],[data-room=award]) #hgBattle #hgTbl.flat .hc{width:25vw}
+#hrg[data-view=lux]:is([data-room=duel],[data-room=award]) #hgBattle #hgInfo .hg-quote{font-size:20px}
+#hrg[data-view=lux]:is([data-room=duel],[data-room=award]) #hgBattle #hgInfo .hg-info>div,#hrg[data-view=lux]:is([data-room=duel],[data-room=award]) #hgBattle #hgStage .hg-steps div{font-size:13px;padding:3px 6px}
+#hrg[data-view=lux]:is([data-room=duel],[data-room=award]) #hgBattle #hgStage .hg-ctl button{font-size:14px;padding:6px 8px}
+}
+
+#hrg[data-view=lux]:is([data-room=duel],[data-room=award]) #hgBattle .hg-board:before{display:none}
+#hrg[data-view=lux]:is([data-room=duel],[data-room=award]) #hgBattle .hg-3d{background:none}
+#hrg[data-view=lux]:is([data-room=duel],[data-room=award]) #hgBattle .hg-wrap{box-sizing:border-box}
+#hrg[data-view=lux]:is([data-room=duel],[data-room=award]) #hgBattle #hgStage .hg-ask{background:var(--sheet);border:1px solid var(--line);color:var(--text);box-shadow:none;padding:6px 14px}
+#hrg[data-view=lux]:is([data-room=duel],[data-room=award]) #hgBattle #hgStage :is(.hg-ask b,.hg-clock,.hg-steps b,.hg-phase){color:var(--tone)}
+#hrg[data-view=lux]:is([data-room=duel],[data-room=award]) #hgBattle .hg-res .hg-ava{width:34px;height:34px}
+#hrg[data-view=lux]:is([data-room=duel],[data-room=award]) #hgBattle .hg-res .hg-aw h5{margin:0}
+#hrg[data-view=lux]:is([data-room=duel],[data-room=award]) #hgBattle .hg-res .hg-awards{margin:3px auto;gap:6px}
+#hrg[data-view=lux]:is([data-room=duel],[data-room=award]) #hgBattle .hg-res .hg-aw{padding:4px}
+#hrg[data-view=lux]:is([data-room=duel],[data-room=award]) #hgBattle .hg-res .hg-aw em{font-size:16px}
+#hrg[data-view=lux]:is([data-room=duel],[data-room=award]) #hgBattle .hg-res .hg-teams{margin:3px auto}
+#hrg[data-view=lux]:is([data-room=duel],[data-room=award]) #hgBattle .hg-res .hg-teams .tc{padding:4px}
+#hrg[data-view=lux]:is([data-room=duel],[data-room=award]) #hgBattle .hg-res .hg-teams .tc b{font-size:19px}
+#hrg[data-view=lux]:is([data-room=duel],[data-room=award]) #hgBattle .people72 .person72{max-width:100%;min-width:0;overflow-wrap:anywhere}
+#hrg[data-view=lux]:is([data-room=duel],[data-room=award]) #hgBattle .person72 strong{max-width:14em}
+#hrg[data-view=lux]:is([data-room=duel],[data-room=award]) #hgBattle .hg-res .hg-row:last-child{position:static}
+@media(min-width:900px){
+#hrg[data-view=lux]:is([data-room=duel],[data-room=award]) #hgBattle .hg-wrap:has(#hgTbl)>.hg-row:first-child{position:absolute;left:24px;top:16px;margin:0}
+#hrg[data-view=lux]:is([data-room=duel],[data-room=award]) #hgBattle .hg-wrap:has(#hgTbl){position:relative}
+#hrg[data-view=lux]:is([data-room=duel],[data-room=award]) #hgBattle .hg-wrap:has(#hgJ)>.hg-row:first-child{position:static}
+#hrg[data-view=lux]:is([data-room=duel],[data-room=award]) #hgBattle .hg-wrap:has(#hgJ){display:grid;grid-template-columns:minmax(0,60%) minmax(0,40%);align-items:start}
+#hrg[data-view=lux]:is([data-room=duel],[data-room=award]) #hgBattle .hg-wrap:has(#hgJ)>.hg-row{grid-column:1/-1}
+#hrg[data-view=lux]:is([data-room=duel],[data-room=award]) #hgBattle .hg-wrap:has(#hgJ)>.desk72{grid-column:1/-1}
+#hrg[data-view=lux]:is([data-room=duel],[data-room=award]) #hgBattle .hg-wrap:has(#hgJ)>#hgStage{grid-column:1;grid-row:3/5;min-width:0}
+#hrg[data-view=lux]:is([data-room=duel],[data-room=award]) #hgBattle .hg-wrap:has(#hgJ)>.hg-3d,#hrg[data-view=lux]:is([data-room=duel],[data-room=award]) #hgBattle .hg-wrap:has(#hgJ)>#hgInfo{grid-column:2}
+#hrg[data-view=lux]:is([data-room=duel],[data-room=award]) #hgBattle #hgJ .hg-jr{min-width:0}
+#hrg[data-view=lux]:is([data-room=duel],[data-room=award]) #hgBattle #hgStage .hg-ctl{position:static}
+#hrg[data-view=lux]:is([data-room=duel],[data-room=award]) #hgBattle .hg-wrap:has(#hgClk) .hg-3d>.assist62{min-height:22px}
+}
+@media(min-width:900px) and (max-height:740px){
+#hrg[data-view=lux]:is([data-room=duel],[data-room=award]) #hgBattle .hg-wrap{padding:6px 12px}
+#hrg[data-view=lux]:is([data-room=duel],[data-room=award]) #hgBattle .hg-wrap:has(#hgClk) #hgTbl.flat .hc{width:18.4vh}
+#hrg[data-view=lux]:is([data-room=duel],[data-room=award]) #hgBattle .hg-wrap:has(#hgAsk) #hgTbl.flat .hc{width:16vh}
+#hrg[data-view=lux]:is([data-room=duel],[data-room=award]) #hgBattle .hg-wrap:has(#hgClk) #hgInfo .hg-info>div{padding:2px 6px}
+#hrg[data-view=lux]:is([data-room=duel],[data-room=award]) #hgBattle #hgStage .hg-ask :is(b,span,small,li){margin:0;line-height:1.2}
+#hrg[data-view=lux]:is([data-room=duel],[data-room=award]) #hgBattle .panel72{margin:4px auto}
+#hrg[data-view=lux]:is([data-room=duel],[data-room=award]) #hgBattle .panel72 :is(th,td){padding:3px 6px}
+#hrg[data-view=lux]:is([data-room=duel],[data-room=award]) #hgBattle .hg-res{display:grid;grid-template-columns:1fr 1fr;align-items:center;column-gap:12px}
+#hrg[data-view=lux]:is([data-room=duel],[data-room=award]) #hgBattle .hg-res>*{grid-column:1/-1;order:0}
+#hrg[data-view=lux]:is([data-room=duel],[data-room=award]) #hgBattle .hg-res .hg-awards{grid-column:1/-1;width:100%;max-width:none}
+#hrg[data-view=lux]:is([data-room=duel],[data-room=award]) #hgBattle .hg-res .hg-aw{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px}
+#hrg[data-view=lux]:is([data-room=duel],[data-room=award]) #hgBattle .hg-res .hg-teams .tc{display:flex;gap:8px;align-items:center}
+#hrg[data-view=lux]:is([data-room=duel],[data-room=award]) #hgBattle .hg-res .desk72{order:0}
+}
+@media(max-width:760px){
+#hrg[data-view=lux]:is([data-room=duel],[data-room=award]) #hgBattle .hg-wrap:has(#hgTbl)>.hg-row:first-child{margin:0}
+#hrg[data-view=lux]:is([data-room=duel],[data-room=award]) #hgBattle #hgInfo .hg-info{display:grid;grid-template-columns:repeat(3,1fr);margin:4px 0}
+#hrg[data-view=lux]:is([data-room=duel],[data-room=award]) #hgBattle #hgStage .hg-steps{display:grid;grid-template-columns:1fr}
+#hrg[data-view=lux]:is([data-room=duel],[data-room=award]) #hgBattle #hgStage .hg-steps b{display:inline;margin-right:5px}
+#hrg[data-view=lux]:is([data-room=duel],[data-room=award]) #hgBattle .hg-wrap:has(.panel72) .people72{display:none}
+#hrg[data-view=lux]:is([data-room=duel],[data-room=award]) #hgBattle .panel72 tbody td{padding-block:2px}
+#hrg[data-view=lux]:is([data-room=duel],[data-room=award]) #hgBattle #hgStage .hg-ctl:has(#hgNx){display:flex;flex-wrap:wrap;position:sticky;bottom:0}
+}
+
+#hrg[data-view=lux]:is([data-room=duel],[data-room=award]) #hgBattle .more72{order:6;grid-column:1/-1;margin:3px auto;width:100%;text-align:left}
+#hrg[data-view=lux]:is([data-room=duel],[data-room=award]) #hgBattle .more72 summary{cursor:pointer;background:var(--sheet);color:var(--tone);font-size:15px;font-weight:600;padding:6px 14px;border-radius:10px;text-align:center}
+#hrg[data-view=lux]:is([data-room=duel],[data-room=award]) #hgBattle .more72[open] summary{margin-bottom:6px}
+#hrg[data-view=lux]:is([data-room=duel],[data-room=award]) #hgBattle .hg-wrap:has(.desk72[data-view=round]) .hg-kick{visibility:hidden}
+#hrg[data-view=lux]:is([data-room=duel],[data-room=award]) #hgBattle .panel72 caption{font-size:.92em;padding:6px 0;font-weight:650;color:var(--tone)}
+#hrg[data-view=lux]:is([data-room=duel],[data-room=award]) #hgBattle .hg-res .desk72{order:0}
+#hrg[data-view=lux]:is([data-room=duel],[data-room=award]) #hgBattle .hg-res .hg-award-tally{animation:none}
+@media(min-width:900px){
+#hrg[data-view=lux]:is([data-room=duel],[data-room=award]) #hgBattle .hg-wrap:has(#hgJ)>.hg-row:first-child{position:absolute}
+#hrg[data-view=lux]:is([data-room=duel],[data-room=award]) #hgBattle .hg-wrap:has(#hgJ)>#hgStage{grid-column:1!important;grid-row:2/4!important}
+#hrg[data-view=lux]:is([data-room=duel],[data-room=award]) #hgBattle .hg-wrap:has(#hgJ)>.desk72{grid-row:1}
+#hrg[data-view=lux]:is([data-room=duel],[data-room=award]) #hgBattle .hg-wrap:has(#hgJ)>.hg-3d{grid-row:2}
+#hrg[data-view=lux]:is([data-room=duel],[data-room=award]) #hgBattle .hg-wrap:has(#hgJ)>#hgInfo{grid-row:3}
+#hrg[data-view=lux]:is([data-room=duel],[data-room=award]) #hgBattle .hg-wrap:has(#hgJ) #hgStage .hg-row:has(#hgNx){margin-top:5px!important;position:static;padding:2px}
+#hrg[data-view=lux]:is([data-room=duel],[data-room=award]) #hgBattle .hg-wrap:has(#hgJ) #hgStage .hg-jr{padding:3px}
+#hrg[data-view=lux]:is([data-room=duel],[data-room=award]) #hgBattle .hg-wrap:has(#hgJ) #hgStage .hg-vote .vr{gap:4px;margin:2px}
+#hrg[data-view=lux]:is([data-room=duel],[data-room=award]) #hgBattle .hg-wrap:has(#hgJ) #hgStage .hg-vote button{min-height:30px;padding:3px 8px}
+#hrg[data-view=lux]:is([data-room=duel],[data-room=award]) #hgBattle .hg-wrap:has(#hgJ) #hgStage #hgJ{margin:0}
+#hrg[data-view=lux]:is([data-room=duel],[data-room=award]) #hgBattle #hgStage .hg-keys{margin:0!important}
+#hrg[data-view=lux]:is([data-room=duel],[data-room=award]) #hgBattle .desk72{margin:1px auto}
+#hrg[data-view=lux]:is([data-room=duel],[data-room=award]) #hgBattle .hg-res .hg-awards .hg-aw{display:flex;align-items:center;justify-content:center;gap:5px;flex-wrap:wrap;padding:4px}
+#hrg[data-view=lux]:is([data-room=duel],[data-room=award]) #hgBattle .hg-res .hg-awards .hg-aw>*{margin:0}
+#hrg[data-view=lux]:is([data-room=duel],[data-room=award]) #hgBattle .hg-res .hg-awards .hg-aw small{max-width:18em}
+#hrg[data-view=lux]:is([data-room=duel],[data-room=award]) #hgBattle .hg-res .hg-row:has(#hgRe){margin-top:5px!important;position:static}
+#hrg[data-view=lux]:is([data-room=duel],[data-room=award]) #hgBattle .hg-res .people72{display:none}
+#hrg[data-view=lux]:is([data-room=duel],[data-room=award]) #hgBattle .hg-res .hg-kick{margin:0}
+#hrg[data-view=lux]:is([data-room=duel],[data-room=award]) #hgBattle .hg-res .hg-teams{gap:4px}
+#hrg[data-view=lux]:is([data-room=duel],[data-room=award]) #hgBattle .hg-res .hg-teams .tc{display:flex;gap:10px;align-items:center;padding:3px}
+#hrg[data-view=lux]:is([data-room=duel],[data-room=award]) #hgBattle .hg-res .hg-teams .tc b{font-size:17px}
+}
+@media(max-width:760px){
+#hrg[data-view=lux]:is([data-room=duel],[data-room=award]) #hgBattle .hg-3d>.assist62{position:static;max-width:none;padding:1px 8px;margin:3px auto;display:block;min-height:26px}
+#hrg[data-view=lux]:is([data-room=duel],[data-room=award]) #hgBattle .hg-res .hg-row:has(#hgRe){position:sticky;bottom:0;z-index:2;background:var(--paper);padding:6px}
+}
+
+
+#hrg[data-view=lux]:is([data-room=duel],[data-room=award]) #hgBattle .panel72 caption{display:table-caption;width:100%;white-space:nowrap;text-align:center}
+@media(max-width:760px){
+#hrg[data-view=lux]:is([data-room=duel],[data-room=award]) #hgBattle .panel72 caption{display:block}
+#hrg[data-view=lux]:is([data-room=duel],[data-room=award]) #hgBattle .hg-res .hg-row:has(#hgRe){position:static}
+#hrg[data-view=lux]:is([data-room=duel],[data-room=award]) #hgBattle .hg-res .hg-award-tally{font-size:14px}
+#hrg[data-view=lux]:is([data-room=duel],[data-room=award]) #hgBattle .hg-res .hg-big{margin:0}
+#hrg[data-view=lux]:is([data-room=duel],[data-room=award]) #hgBattle .hg-res .hg-awards .hg-aw{padding:4px}
+#hrg[data-view=lux]:is([data-room=duel],[data-room=award]) #hgBattle .hg-wrap:has(#hgTbl) .desk72{order:0}
+}
+@media(min-width:900px) and (max-height:740px){
+#hrg[data-view=lux]:is([data-room=duel],[data-room=award]) #hgBattle.on{padding-block:0}
+#hrg[data-view=lux]:is([data-room=duel],[data-room=award]) #hgBattle .hg-wrap{padding-block:4px;min-height:0}
+#hrg[data-view=lux]:is([data-room=duel],[data-room=award]) #hgBattle .hg-wrap:has(#hgJ) #hgStage .hg-jr{margin-block:2px}
+#hrg[data-view=lux]:is([data-room=duel],[data-room=award]) #hgBattle .hg-wrap:has(#hgJ) #hgStage .hg-vote{margin:0}
+#hrg[data-view=lux]:is([data-room=duel],[data-room=award]) #hgBattle .hg-wrap:has(#hgJ) #hgStage .hg-vote button{min-height:28px}
+}
+@media(max-width:760px){
+#hrg[data-view=lux]:is([data-room=duel],[data-room=award]) #hgBattle .desk72[data-view=final] tbody tr{display:grid;grid-template-columns:1fr 1fr}
+#hrg[data-view=lux]:is([data-room=duel],[data-room=award]) #hgBattle .desk72[data-view=final] tbody tr>:is(th,td:nth-child(-n+4)){grid-column:1/-1}
+#hrg[data-view=lux]:is([data-room=duel],[data-room=award]) #hgBattle .desk72[data-view=final] tbody tr>:is(td,th){font-size:14px;line-height:1.32;padding:2px 10px}
+#hrg[data-view=lux]:is([data-room=duel],[data-room=award]) #hgBattle .hg-res .hg-awards:has(.picks){display:grid;grid-template-columns:1fr 1fr;gap:3px}
+#hrg[data-view=lux]:is([data-room=duel],[data-room=award]) #hgBattle .hg-res .picks{display:flex;gap:2px;flex-wrap:wrap;justify-content:center}
+#hrg[data-view=lux]:is([data-room=duel],[data-room=award]) #hgBattle .hg-res .picks button{font-size:13px;padding:4px}
+#hrg[data-view=lux]:is([data-room=duel],[data-room=award]) #hgBattle .hg-res .hg-row:has(#hgRe){margin-top:3px!important;gap:4px}
+#hrg[data-view=lux]:is([data-room=duel],[data-room=award]) #hgBattle .hg-res .hg-row:has(#hgRe) button{font-size:14px;padding-inline:10px}
+}
+@media(max-width:760px){
+#hrg[data-view=lux]:is([data-room=duel],[data-room=award]) #hgBattle .hg-res .hg-awards:has(.picks){grid-template-columns:repeat(2,minmax(0,1fr));width:100%;max-width:100%;margin-inline:auto}
+#hrg[data-view=lux]:is([data-room=duel],[data-room=award]) #hgBattle .hg-res .hg-awards:has(.picks) .hg-aw{width:100%;min-width:0;box-sizing:border-box;max-width:100%;padding-inline:1px}
+#hrg[data-view=lux]:is([data-room=duel],[data-room=award]) #hgBattle .hg-res .hg-awards .picks{min-width:0;max-width:100%;width:100%}
+#hrg[data-view=lux]:is([data-room=duel],[data-room=award]) #hgBattle .hg-res .hg-awards .picks button{min-width:0;padding-inline:2px;font-size:12px}
+}
