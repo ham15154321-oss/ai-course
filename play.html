@@ -102,7 +102,7 @@ function enter(account,nick){
   if(current!==S)return;
   if(!r||!r.ok)return retry(r&&r.msg||'登入失敗');
   const save=()=>{ls('aifleet_me',S);if(nick)ls('aifleet_nick55_'+S.name,nick)};
-  if(r.teacher||S.tcode){try{sessionStorage.setItem('admin59','1')}catch(e){}ls('aifleet_me',S);return home()}
+  if(r.teacher||S.tcode){ls('aifleet_me',S);modal('login',false);ME=r;window.HRGGATE.sync();return}
   if(r.game){save();modal('login',false);ME=r;window.HRGGATE.sync();return}
   api('game_key',{},check=>{
    if(current!==S)return;
@@ -187,14 +187,14 @@ window.addEventListener('pageshow',check53);
 window.addEventListener('storage',check53);
 // B 獨立候選。改為 false 可恢復三種身分的離開入口。
 var cardsOnly53=true;
-function only53(){return cardsOnly53&&!!role()&&!me().tcode;}
+function only53(){return cardsOnly53&&!!role();}
 function island53(){
  var on=only53();
  document.body.classList.toggle('cards53',on);
  if(on){window.HRG_SOLO=1;if(!shown&&!busy&&!ready)auto=true;}
 }
 var shield53=document.createElement('style');
-shield53.textContent='body.cards53{background:#0a1d31!important}body.cards53>*:not(#hrg):not(#hrgAsk):not(#apply58),body.cards53 #hrgNo,body.cards53 #hgX{display:none!important}body.cards53 #hrgAsk{background:#0a1d31!important}';
+shield53.textContent='body.cards53{background:#0a1d31!important}body.cards53>*:not(#hrg):not(#hrgAsk):not(#apply58),body.cards53 #hrgNo,body.cards53 #hgX{display:none!important}body.cards53 #hrgAsk{background:#0a1d31!important}body[data-modal="hrg"] canvas#fx{visibility:hidden!important}';
 document.head.appendChild(shield53);
 function resume53(){if(only53()){island53();if(ready&&current53())window.HRG.open();}}
 window.addEventListener('popstate',resume53);
