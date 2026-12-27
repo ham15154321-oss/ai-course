@@ -1,6 +1,19 @@
 <!doctype html>
 <html lang="zh-Hant">
 <head>
+<script>
+(function(){
+ var loc=location, u=new URL(loc.href), game=u.searchParams.has('game')||/^#(?:game|hrg)(?:$|[/?&=])/i.test(u.hash), teacher=false;
+ try{teacher=!!JSON.parse(localStorage.getItem('aifleet_me')).tcode}catch(e){}
+ if(game&&!teacher){var p=new URL('play.html',u);p.search=u.search;p.hash=u.hash;loc.replace(p.href);return}
+ if(!game&&teacher){
+  try{if(sessionStorage.getItem('admin59')!=='1')return;sessionStorage.removeItem('admin59')}catch(e){return}
+  var timer=setInterval(function(){var a=window.APP;if(a&&a.who().teacher){clearInterval(timer);a.adminOpen()}},100);
+  setTimeout(function(){clearInterval(timer)},60000)
+ }
+})();
+</script>
+
 <meta charset="utf-8">
 <meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -631,7 +644,7 @@ if(game28||RM||/[?&](nointro|vote)\b/.test(location.search)){addEventListener('l
 /* ---------- main loop ---------- */
 var last=performance.now(),sY=0,portrait=false,qn=0,qt=0;
 function frame(now){var rdt=Math.min((now-last)/1000,1),dt=Math.min(rdt,.05);last=now;
- var bm=document.body.dataset.modal;if(document.body.classList.contains('voteonly')||bm==='vote'||bm==='arena'||bm==='admin'||bm==='xm'||bm==='xc'||bm==='hrg'||document.hidden){fxtick(Math.min(rdt,.1));requestAnimationFrame(frame);return;}
+ var bm=document.body.dataset.modal;if(bm==='hrg'){requestAnimationFrame(frame);return;}if(document.body.classList.contains('voteonly')||bm==='vote'||bm==='arena'||bm==='admin'||bm==='xm'||bm==='xc'||bm==='hrg'||document.hidden){fxtick(Math.min(rdt,.1));requestAnimationFrame(frame);return;}
  sY=scrollY;portrait=W/H<.8;
  var sp=$('#split'),st=sp.offsetTop,pp=Math.max(0,Math.min(1,(sY-st+H*.62)/(sp.offsetHeight-H*.55))),cx=Math.max(0,Math.min(1,pp/.52)),ex=Math.max(0,Math.min(1,(pp-.62)/.38));
  var rsE=$('#routeSec'),fnE=$('#fin'),dS=rsE.offsetTop-H*.55,dE=fnE.offsetTop-H*.7,inFin=sY>fnE.offsetTop-H*.12,dx=inFin?0:Math.max(0,Math.min(1,(sY-dS)/Math.max(1,dE-dS)));
@@ -829,7 +842,7 @@ function api(a,d,cb){d=d||{};d.action=a;d.name=S.name;if(S.tcode){d.tcode=S.tcod
 
 /* ================= 登入 ================= */
 function showLogin(){modal('login',true);$('#lname').value=S.tcode?'':(S.name||'');$('#lerr').textContent='';$('#lhint').textContent=(WANT_SV?'打完名字，就會直接開課前問卷。':'')+(LOCAL?(WANT_SV?' ':'')+'示範模式：資料只存在這台瀏覽器。':'');setTimeout(function(){$('#lname').focus();},80);}
-/* 只有一格：打名字就是學員；打 0015（老師的密碼，畫面上不顯示）就直接進老師後台 */
+
 function doLogin(){var n=$('#lname').value.replace(/[\s\u3000]/g,'');if(!n){$('#lerr').textContent='請填你的中文全名';return;}
  var t=/^\d{4,}$/.test(n);if(!t){var cj=(n.match(/[\u3400-\u9fff]/g)||[]).length;if((cj<3||cj!==n.length)&&$('#lname').dataset.ok!==n){$('#lname').dataset.ok=n;$('#lerr').textContent='你填的是「'+n+'」，這是報名時的全名嗎？不是的話請改成中文全名；確定是的話，再按一次「登艦」';$('#lfull').classList.add('shake');setTimeout(function(){$('#lfull').classList.remove('shake');},500);return;}}
 S=t?{name:'老師',tcode:n}:{name:n};$('#lgo').disabled=true;$('#lerr').textContent='';
@@ -4954,7 +4967,7 @@ $('#abody').addEventListener('click',function(e){var b=e.target.closest('[data-c
  else if(k==='grole')act('game_role',{who:b.dataset.n,role:b.dataset.v},b.dataset.n+' 改成'+b.dataset.v);
  else if(k==='gcode'){if(b.dataset.arm)act('game_recode',{who:b.dataset.n},b.dataset.n+' 的通行碼換新了，舊的不能用');else{b.dataset.arm=1;b.textContent='再按一次換新';setTimeout(function(){delete b.dataset.arm;b.textContent='重發通行碼';},2600);}}
  else if(k==='gdel'){if(b.dataset.arm)act('game_del',{who:b.dataset.n},'已從遊戲名單拿掉 '+b.dataset.n);else{b.dataset.arm=1;b.textContent='再按一次確定';setTimeout(function(){delete b.dataset.arm;b.textContent='拿掉';},2600);}}
- else if(k==='gcopy'||k==='gall'){var gu=location.origin+location.pathname+'?game',gl=(AD.game&&AD.game.list)||[],gt=k==='gall'?gl.map(function(x){return x.name+'（'+x.role+'）'+x.code;}).join('\n'):(function(x){return x?x.name+' 你好，人力發展遊戲開通了，照這四步進去：\n\n1. 點這條網址：\n'+gu+'\n\n2. 登入打你的名字：'+x.name+'\n\n3. 跳出小視窗後，打通行碼：'+x.code+'\n\n4. 等它載入（第一次會久一點），就會進到卡牌大廳。先玩「打第一通」，3 分鐘就好\n\n之後同一支手機點開就直接進去，不用再打名字和通行碼\n通行碼只給你自己用，不要傳給別人\n卡住請截圖傳給柏翰':'';})(gl.filter(function(x){return x.name===b.dataset.n;})[0]);
+ else if(k==='gcopy'||k==='gall'){var gu=new URL('play.html',location.href).href,gl=(AD.game&&AD.game.list)||[],gt=k==='gall'?gl.map(function(x){return x.name+'（'+x.role+'）'+x.code;}).join('\n'):(function(x){return x?x.name+' 你好，人力發展遊戲開通了，照這四步進去：\n\n1. 點這條網址：\n'+gu+'\n\n2. 登入打你的名字：'+x.name+'\n\n3. 跳出小視窗後，打通行碼：'+x.code+'\n\n4. 等它載入（第一次會久一點），就會進到卡牌大廳。先玩「打第一通」，3 分鐘就好\n\n之後同一支手機點開就直接進去，不用再打名字和通行碼\n通行碼只給你自己用，不要傳給別人\n卡住請截圖傳給柏翰':'';})(gl.filter(function(x){return x.name===b.dataset.n;})[0]);
   if(!gt)return;var ok=function(){C.toast(k==='gall'?'已複製全部的通行碼':'已複製，貼到 LINE 傳給他');},no=function(){window.prompt('長按全選後複製',gt);};try{navigator.clipboard.writeText(gt).then(ok,no);}catch(e){no();}}
  else if(k==='role')act('roster_role',{who:b.dataset.n,cohort:((AD.roster.filter(function(x){return x.name===b.dataset.n;})[0]||{}).cohort||AD.cohort),role:b.dataset.v},b.dataset.n+' 改成'+b.dataset.v);
  else if(k==='ms'){[].forEach.call(document.querySelectorAll('#cxMs [data-cx=ms]'),function(x){x.setAttribute('aria-pressed',String(x===b));});}
@@ -7226,7 +7239,7 @@ window.__isl={openChat:function(a){openChat(a);},wr:function(){return [WR&&WR.st
 (function(){
 'use strict';
 if(document.body.classList.contains('voteonly'))return;
-var BUILD='1a56776ad3',A=window.APP,C=window.CORE||{};
+var BUILD='a83d3b582a',A=window.APP,C=window.CORE||{};
 if(!A||!A.api)return;
 var busy=false,ready=false,auto=/[?&]game\b/.test(location.search)||/^#(?:game|hrg)(?:$|[/?&=])/i.test(location.hash),box=null,shown=false;
 function me(){try{return A.me()||{};}catch(e){return {};}}
@@ -7332,7 +7345,17 @@ function load(r){var two=!!r.b,w=two?.5:1;loading('正在打開遊戲',.04);
  }).then(function(x){loading('快好了',.97);var a=x[0],b=x[1];
   var st=document.createElement('style');st.id='hrg-css';st.textContent=a.css;document.head.appendChild(st);
   if(refresh53())return;
-  owner();run(a.packs);if(b)run(b.packs);
+  owner();
+  // 通行碼驗過、換人清理後才升級。保留原有玩家卡其他欄位。
+  try{
+   var real=me().name, key='aifleet_nick55_'+real, profile=JSON.parse(lsG('hrg_me')||'{}');
+   if(profile.name&&profile.name!==real){
+    if(localStorage.getItem(key)===null)lsS(key,JSON.stringify(Array.from(String(profile.name).trim()).slice(0,12).join('').trim()));
+    if(lsG('hrg_daily_who')===JSON.stringify(profile.name))lsS('hrg_daily_who',JSON.stringify(real));
+    profile.name=real;lsS('hrg_me',JSON.stringify(profile));
+   }
+  }catch(e){}
+  run(a.packs);if(b)run(b.packs);
   boot53=true;
   try{run(a.game,'hrg-js');}finally{boot53=false;}
   if(!window.HRG)throw new Error('boot');ready=true;busy=false;btn.hidden=true;close53=window.HRG.close;
