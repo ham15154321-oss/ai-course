@@ -988,9 +988,9 @@ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.c
 var AD={works:[],surveys:[]},tab=0,TABS=['待審核','全部作品','繳交狀況','課前問卷','教材管理','排行與投票','名單和出席','卡牌名單'];
 function adminOpen(){modal('admin',true);adminLoad();}
 var adSeq=0,adHas=false;
-function adminLoad(){if(tab===5&&window.ARENA){window.ARENA.adminLoad();return;}if((tab===6||tab===7||tab===4)&&window.CLASSX){window.CLASSX.adminLoad();return;}if(adHas)adminPaint();else $('#abody').innerHTML='<p class="cap">讀取中…</p>';var q=++adSeq;api('admin_list',{},function(r){if(q!==adSeq)return;if(!r||!r.ok){if(!adHas)$('#abody').innerHTML='<p class="err">'+esc((r&&r.msg)||'讀取失敗')+'</p>';else C.toast((r&&r.msg)||'讀取失敗');return;}AD=r;window.pending58=(r.game?.pending||[]).length;adHas=true;if(tab<4)adminPaint();});}
+function adminLoad(){if(tab===5&&window.ARENA){window.ARENA.adminLoad();return;}if((tab===6||tab===7||tab===4)&&window.CLASSX){window.CLASSX.adminLoad();return;}if(adHas)adminPaint();else $('#abody').innerHTML='<p class="cap">讀取中…</p>';var q=++adSeq;api('admin_list',{},function(r){if(q!==adSeq)return;if(!r||!r.ok){if(!adHas)$('#abody').innerHTML='<p class="err">'+esc((r&&r.msg)||'讀取失敗')+'</p>';else C.toast((r&&r.msg)||'讀取失敗');return;}AD=r;window.pending58=(r.game?.pending||[]).length;window.miss58=(r.game?.list||[]).filter(x=>!x.school&&!x.disabled).length;adHas=true;if(tab<4)adminPaint();});}
 function when(ts){var d=new Date(ts);return (d.getMonth()+1)+'/'+d.getDate()+' '+('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2);}
-function adminPaint(){var pend=AD.works.filter(function(w){return w.status==='pending';}).length,h='';TABS.forEach(function(t,i){h+='<button data-tab="'+i+'" aria-selected="'+(i===tab)+'">'+t+(i===7&&window.pending58?'（'+window.pending58+'）':'')+(i===0&&pend?'（'+pend+'）':'')+'</button>';});$('#atabs').innerHTML=h;h='';
+function adminPaint(){var pend=AD.works.filter(function(w){return w.status==='pending';}).length,h='';TABS.forEach(function(t,i){h+='<button data-tab="'+i+'" aria-selected="'+(i===tab)+'">'+t+(i===7&&window.pending58?'（'+window.pending58+'）':'')+(i===7&&window.miss58?' ⚠':'')+(i===0&&pend?'（'+pend+'）':'')+'</button>';});$('#atabs').innerHTML=h;h='';
  if(tab<2){var a=AD.works.filter(function(w){return tab===1||w.status==='pending';}).slice().reverse();if(!a.length)h='<p class="cap">'+(tab===0?'目前沒有等著審核的作品。':'還沒有人交作品。')+'</p>';
   a.forEach(function(w){var u=safeUrl(w.link),fu=safeUrl(w.fileUrl);h+='<div class="arow" data-id="'+esc(w.id)+'"><b>'+esc(w.title)+'</b><span class="pill '+SL[w.status][1]+'">'+SL[w.status][0]+'</span>'+(w.star?'<span class="pill wait">推薦</span>':'')+(w.mended?'<span class="pill">改版</span>':'')+'<div class="meta">'+esc(w.name)+' ・ 第'+NUM[w.station]+'站 '+esc(ST[w.station].n)+' ・ '+when(w.ts)+'</div>'+(w.note?'<p>'+esc(w.note)+'</p>':'')+(u?'<p><a target="_blank" rel="noopener noreferrer" href="'+esc(u)+'">'+esc(u)+'</a></p>':'')+(w.file?'<p>附檔：'+(fu?'<a target="_blank" rel="noopener noreferrer" href="'+esc(fu)+'">'+esc(w.file)+'</a>':esc(w.file)+(LOCAL?'（示範模式不會真的上傳檔案）':''))+'</p>':'')+'<textarea class="fld" rows="2" placeholder="給他一句回饋（會顯示在他的畫面上）">'+esc(w.feedback||'')+'</textarea><div class="row"><button class="btn" data-act="public">公開到作品牆</button><button class="btn ghost" data-act="star">公開並推薦</button><button class="btn ghost" data-act="returned">退回請他修改</button>'+(w.status==='public'?'<button class="btn ghost" data-act="pending">取消公開</button>':'')+'</div></div>';});}
  else if(tab===2){var names={};AD.works.forEach(function(w){names[w.name]=1;});AD.surveys.forEach(function(x){names[x.name]=1;});var ns=Object.keys(names).sort();if(!ns.length)h='<p class="cap">還沒有學生資料。</p>';else{h='<div class="tw"><table class="grid"><tr><th>學生</th>'+ST.map(function(s,i){return '<th>第'+NUM[i]+'站</th>';}).join('')+'<th>問卷</th></tr>';ns.forEach(function(n){h+='<tr><td><b>'+esc(n)+'</b></td>';ST.forEach(function(s,i){var a=AD.works.filter(function(w){return w.name===n&&w.station===i;}),w=a[a.length-1];h+='<td>'+(w?'<span class="pill '+SL[w.status][1]+'" style="margin:0">'+SL[w.status][0]+'</span>':'—')+'</td>';});h+='<td>'+(AD.surveys.some(function(x){return x.name===n;})?'已填':'—')+'</td></tr>';});h+='</table></div>';}}
@@ -4555,7 +4555,7 @@ body.voteonly #foot,body.voteonly #modeTag{display:none!important}
 /* 後台分頁 */
 .adarena .card2{border:1px solid var(--line);border-radius:1.1rem;padding:.9rem 1rem;background:rgba(255,255,255,.03);margin-bottom:.9rem}.adarena h4{margin:0 0 .5rem;font-size:1rem}
 .adrow{display:grid;grid-template-columns:2.2rem minmax(5rem,9rem) 4.5rem minmax(0,1fr) auto;gap:.6rem;align-items:center;padding:.5rem 0;border-top:1px solid var(--line);font-size:.86rem}.adrow:first-of-type{border-top:0}.adrow .t{font-weight:900;color:#ffd400;font-size:1rem;text-align:right}.adrow .w a{color:#9fc0ff;margin-right:.6rem;white-space:nowrap}.adrow .w span{color:var(--mut);margin-right:.5rem}
-.adlog{display:flex;justify-content:space-between;gap:.6rem;align-items:center;font-size:.84rem;padding:.35rem 0;border-top:1px solid var(--line)}.adlog:first-of-type{border-top:0}
+.note58{margin:.5rem 0;padding:.65rem .8rem;border-radius:10px;font-weight:700;line-height:1.55}.note58.warn{background:#ffebbd;color:#512b08}.note58.bad{background:#ffd9cf;color:#5c1a08}.tip58{margin:.6rem 0;line-height:1.6}.bad58{display:block;background:#ffd9cf;color:#5c1a08;padding:.6rem;border-radius:10px}.edit58.no58{outline:3px solid #ff8a70}#miss58 .adlog{padding:.55rem 0;flex-wrap:wrap}#miss58 select{min-height:44px}.adlog{display:flex;justify-content:space-between;gap:.6rem;align-items:center;font-size:.84rem;padding:.35rem 0;border-top:1px solid var(--line)}.adlog:first-of-type{border-top:0}
 @media (max-width:900px){.arbody{grid-template-columns:1fr}.arqr{position:relative}.arrest{grid-template-columns:1fr}.arpres{grid-template-columns:1fr}.adrow{grid-template-columns:2rem 1fr 4rem auto}.adrow .w{grid-column:2/-1}}
 .arrow{padding:.7rem 1.1rem;border-radius:1.2rem}.arrow .sc{font-size:2.3rem}.arrow.big .sc{font-size:2.8rem}.arrow.big .nm b{font-size:1.6rem}.arrow .nm b{font-size:1.3rem}.arrow .rk{font-size:1.5rem}
 .arrest{grid-template-columns:repeat(auto-fill,minmax(15rem,1fr))}.arrest .arrow{padding:.5rem .8rem}.arrest .arrow .sc{font-size:1.6rem}.arrest .arrow .nm b{font-size:1.05rem}.arrest .arrow .tags{display:none}
@@ -4879,7 +4879,7 @@ function sync(){lp.classList.toggle('on',!!(me().name&&!isT()&&lineUrl()));mp.cl
 /* ---------- 老師：後台「名單和出席」 ---------- */
 var AD=null,day=today(),SL={pending:'待審',public:'公開',returned:'退回'};
 var seq=0;
-function adminLoad(){if(AD)A.adminPaint();else $('#abody').innerHTML='<p class="cap">讀取中…</p>';var q=++seq;api('admin_list',{},function(r){if(q!==seq)return;if(!r||!r.ok){if(!AD)$('#abody').innerHTML='<p class="err">'+esc((r&&r.msg)||'讀取失敗')+'</p>';else C.toast((r&&r.msg)||'讀取失敗');return;}AD=r;window.pending58=(r.game?.pending||[]).length;if(A.tab()===6||A.tab()===7||A.tab()===4)A.adminPaint();});}
+function adminLoad(){if(AD)A.adminPaint();else $('#abody').innerHTML='<p class="cap">讀取中…</p>';var q=++seq;api('admin_list',{},function(r){if(q!==seq)return;if(!r||!r.ok){if(!AD)$('#abody').innerHTML='<p class="err">'+esc((r&&r.msg)||'讀取失敗')+'</p>';else C.toast((r&&r.msg)||'讀取失敗');return;}AD=r;window.pending58=(r.game?.pending||[]).length;window.miss58=(r.game?.list||[]).filter(x=>!x.school&&!x.disabled).length;if(A.tab()===6||A.tab()===7||A.tab()===4)A.adminPaint();});}
 function adminHtml(mode){if(mode==='mat')return matHtml();if(!AD)return '<p class="cap">讀取中…</p>';var R=AD.roster||[],co=AD.cohort||'',h='<div class="cx">';
  /* 梯次 */
  h+='<div class="card2"><h4>現在看哪一梯</h4><div class="row" style="margin:0;flex-wrap:wrap">';
@@ -4914,13 +4914,14 @@ function adminHtml(mode){if(mode==='mat')return matHtml();if(!AD)return '<p clas
  return h+'</div>';}
 function cards58(){
  if(!AD)return '<p>讀取中…</p>';
- var h='<div class="cx"><div id="review58" class="card2"><h4>待審核</h4>';
+ var h='<div class="cx">'+miss58Html()+'<div id="review58" class="card2"><h4>待審核</h4>';
  var rows=AD.game&&AD.game.pending||[];
  if(!rows.length)h+='<p>沒有待審核的申請</p>';
+ else h+='<p class="note58 warn">先選對身分，再按通過。帶人的一定要選「主管」，選成業務或組長就看不到同仁的日報</p>';
  rows.forEach(function(x){
   const current=['業務','組長','主管'].includes(x.role)?x.role:'';
   h+='<article data-review="'+esc(x.id)+'"><b>'+esc(x.name)+'　'+esc(x.school)+'</b><p>'+new Date(x.at).toLocaleString('zh-TW',{timeZone:'Asia/Taipei'})+'</p><p>'+(x.exists?'<strong style="display:block;background:#ffebbd;color:#512b08;padding:.6rem;border-radius:10px">↻ 換手機　名單上已經有這個人，通過後換成這支手機</strong>'+(function(o){return o&&o.school&&o.school!==x.school?'<strong style="display:block;background:#ffd9cf;color:#5c1a08;padding:.6rem;border-radius:10px;margin-top:.5rem">⚠ 學院不一樣　名單上是'+esc(o.school)+'，這次填'+esc(x.school)+'。通過後會改成新的，看得到的日報也會跟著換</strong>':'';})(((AD.game&&AD.game.list)||[]).filter(function(o){return o.name===x.name;})[0]):'第一次申請')+'</p>'+
-   '<div class="row"><select aria-label="身分"><option value="">請選擇身分</option>'+['業務','組長','主管'].map(role=>'<option'+(current===role?' selected':'')+'>'+role+'</option>').join('')+'</select><button class="chip pri" data-cx="approve58"'+(current?'':' disabled')+'>通過</button><button class="chip" data-cx="return58">退回重填</button></div></article>';
+   '<p class="tip58" data-old="'+esc(x.exists?x.role:'')+'" data-school="'+esc(x.school)+'" aria-live="polite">'+tip58(current,x.school,x.exists?x.role:'')+'</p><div class="row"><select aria-label="身分"><option value="">請選擇身分</option>'+['業務','組長','主管'].map(role=>'<option'+(current===role?' selected':'')+'>'+role+'</option>').join('')+'</select><button class="chip pri" data-cx="approve58"'+(current?'':' disabled')+'>'+(current?'通過，當'+current:'通過')+'</button><button class="chip" data-cx="return58">退回重填</button></div></article>';
  });
  h+='</div>';
   /* 人力發展遊戲：誰可以玩 */
@@ -4934,13 +4935,29 @@ function cards58(){
 
  return h+'</div>';
 }
+/* 防呆：選了身分，馬上寫出這個人會看到什麼 */
+function tip58(role,school,old){
+ if(!role)return '還沒選身分。帶人的選「主管」，其他人選「業務」或「組長」';
+ if(role==='主管')return '<b>主管</b>：看得到'+esc(school)+'每一位同仁的日報和照片。確定他帶的是這一家再通過';
+ return old==='主管'?'<b class="bad58">⚠ 名單上他是主管，改成'+esc(role)+'以後，就看不到同仁的日報了</b>':'<b>'+esc(role)+'</b>：只看得到自己的日報。如果他有帶人，請改選「主管」';
+}
+/* 防呆：名單上沒選學院的人，拉到最上面直接補 */
+function no58(){return ((AD&&AD.game&&AD.game.list)||[]).filter(function(x){return !x.school&&!x.disabled;});}
+function miss58Html(){
+ var n=no58(),m=n.filter(function(x){return x.role==='主管';}),o=n.filter(function(x){return x.role!=='主管';}),row=function(x){return '<div class="adlog"><b>'+esc(x.name)+'　<span style="color:var(--mut)">'+esc(x.role)+'</span></b>'+pick58(x)+'</div>';};
+ if(!n.length)return '';
+ return '<div class="card2" id="miss58"><h4>'+n.length+' 位還沒選學院</h4>'+(m.length?'<p class="note58 bad">'+m.length+' 位主管沒選學院，現在看不到任何同仁的日報。選他帶的那一家，選好馬上生效</p>'+m.map(row).join(''):'')+(o.length?'<p class="note58 warn">'+o.length+' 位業務、組長沒選學院。第一次拍照交日報時，畫面會請他自己選；先選好，他就不會選錯</p>'+o.map(row).join(''):'')+'</div>';
+}
+function pick58(x){
+ return '<select class="edit58'+(x.school||x.disabled?'':' no58')+'" aria-label="'+esc(x.name)+'的學院" data-who="'+esc(x.name)+'" data-role="'+esc(x.role)+'"><option value="" disabled'+(x.school?'':' selected')+'>選學院</option>'+['中壢學院','中壢二部','中壢三部','台中學院','台中二部','台中三部','高雄建國'].map(function(t){return '<option'+(x.school===t?' selected':'')+'>'+t+'</option>'}).join('')+'</select>';
+}
 function editSchool58(x){
- return '<select class="edit58" aria-label="學院" data-who="'+esc(x.name)+'"><option value="" disabled>學院</option>'+['中壢學院','中壢二部','中壢三部','台中學院','台中二部','台中三部','高雄建國'].map(function(t){return '<option'+(x.school===t?' selected':'')+'>'+t+'</option>'}).join('')+'</select><button class="chip" data-cx="disable58" data-n="'+esc(x.name)+'" data-stop="'+(x.disabled?'0':'1')+'">'+(x.disabled?'恢復':'停用')+'</button>';
+ return pick58(x)+'<button class="chip" data-cx="disable58" data-n="'+esc(x.name)+'" data-stop="'+(x.disabled?'0':'1')+'">'+(x.disabled?'恢復':'停用')+'</button>';
 }
 $('#abody').addEventListener('change',function(e){
  const t=e.target,r=t.closest('[data-review]');
- if(r)r.querySelector('[data-cx="approve58"]').disabled=!t.value;
- if(t.matches('.edit58'))act('game_school',{who:t.dataset.who,school:t.value});
+ if(r){var ab=r.querySelector('[data-cx="approve58"]'),tp=r.querySelector('.tip58');ab.disabled=!t.value;delete ab.dataset.arm;ab.textContent=t.value?'通過，當'+t.value:'通過';tp.innerHTML=tip58(t.value,tp.dataset.school,tp.dataset.old);}
+ if(t.matches('.edit58'))act('game_school',{who:t.dataset.who,school:t.value},t.dataset.who+(t.dataset.role==='主管'?' 看得到'+t.value+'的日報了':' 的學院是'+t.value));
 });
 
 function hbHtml(){var o=AD.hb||{map:{},extra:[]},M=o.map||{},R=(AD.roster||[]).filter(function(x){return x.role!=='不在名單'&&(AD.svself||[]).indexOf(x.name)<0;}).map(function(x){return x.name;}),has=R.filter(function(n){return M[n];}),miss=R.filter(function(n){return !M[n];}),X=o.extra||[],h='<div class="card2"><h4>學生專屬手冊</h4>';
@@ -4981,6 +4998,8 @@ $('#abody').addEventListener('click',function(e){var b=e.target.closest('[data-c
  if(k==='approve58'||k==='return58'){
   const r=b.closest('article'),role=r.querySelector('select').value;
   if(k==='approve58'&&!role)return;
+  /* 主管看得到整家學院的日報照片；本來是主管要改掉，也再問一次 */
+  if(k==='approve58'&&!b.dataset.arm&&(role==='主管'||r.querySelector('.tip58').dataset.old==='主管')){b.dataset.arm=1;b.textContent='再按一次，確定當'+role;setTimeout(function(){if(b.dataset.arm&&!b.disabled){delete b.dataset.arm;b.textContent='通過，當'+role;}},4000);return;}
   r.querySelectorAll('button,select').forEach(t=>t.disabled=true);
   api('game_review',{id:r.dataset.review,role,decision:k==='approve58'?'approved':'returned'},x=>{if(!x||!x.ok)C.toast(x?.msg||'請再試一次');adminLoad()});
  }else if(k==='disable58')act('game_disable',{who:b.dataset.n,disabled:b.dataset.stop==='1'});
@@ -4993,7 +5012,7 @@ $('#abody').addEventListener('click',function(e){var b=e.target.closest('[data-c
   b.disabled=true;A.setCohort(co);act('roster_add',{names:ns,cohort:co,role:$('#cxRole').value.trim()},function(r){return '加了 '+r.n+' 人'+(r.n<ns.length?'，'+(ns.length-r.n)+' 個已經在名單裡':'');});}
  else if(k==='del'){if(b.dataset.arm)act('roster_del',{who:b.dataset.n,cohort:b.dataset.v},'已從名單拿掉 '+b.dataset.n);else{b.dataset.arm=1;b.textContent='再按一次確定';setTimeout(function(){delete b.dataset.arm;b.textContent='拿掉';},2600);}}
  else if(k==='gon'){var gon=!(AD.game&&AD.game.on);b.disabled=true;act('game_set',{on:gon},gon?'遊戲已打開，名單上的人看得到了':'遊戲已關閉');}
- else if(k==='gadd'){var gs=$('#cxGNames').value.split(/[\n,，、]+/).map(function(x){return x.replace(/[\s　]/g,'');}).filter(Boolean);if(!gs.length){C.toast('先貼上名字，一行一個');$('#cxGNames').focus();return;}b.disabled=true;act('game_add',{names:gs,role:b.dataset.v},function(r){return '加了 '+r.n+' 位'+b.dataset.v+(r.n<gs.length?'，'+(gs.length-r.n)+' 個已經在名單裡':'');});}
+ else if(k==='gadd'){var gs=$('#cxGNames').value.split(/[\n,，、]+/).map(function(x){return x.replace(/[\s　]/g,'');}).filter(Boolean);if(!gs.length){C.toast('先貼上名字，一行一個');$('#cxGNames').focus();return;}b.disabled=true;act('game_add',{names:gs,role:b.dataset.v},function(r){return '加了 '+r.n+' 位'+b.dataset.v+'，接著在最上面幫他們選學院'+(r.n<gs.length?'，'+(gs.length-r.n)+' 個已經在名單裡':'');});}
  else if(k==='grole')act('game_role',{who:b.dataset.n,role:b.dataset.v},b.dataset.n+' 改成'+b.dataset.v);
  else if(k==='gcode'){if(b.dataset.arm)act('game_recode',{who:b.dataset.n},b.dataset.n+' 的通行碼換新了，舊的不能用');else{b.dataset.arm=1;b.textContent='再按一次換新';setTimeout(function(){delete b.dataset.arm;b.textContent='重發通行碼';},2600);}}
  else if(k==='gdel'){if(b.dataset.arm)act('game_del',{who:b.dataset.n},'已從遊戲名單拿掉 '+b.dataset.n);else{b.dataset.arm=1;b.textContent='再按一次確定';setTimeout(function(){delete b.dataset.arm;b.textContent='拿掉';},2600);}}
