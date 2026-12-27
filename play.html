@@ -24,9 +24,9 @@ body #hrgAsk .gb{background:#e6edfa}
 #entry57 .err{color:#af3020}
 </style>
 <main id="entry57"><div class="modal" id="login" hidden><div class="mbox">
-  <div class="kick">人力發展遊戲</div><h2>登入</h2><p class="cap">打通知上寫的本名就可以進去</p>
+  <div class="kick">人力發展遊戲</div><h2>登入</h2><p class="cap">打本名就可以進去。第一次用，下一頁選學院申請</p>
   <label for="lname">本名</label>
-  <input class="fld" id="lname" placeholder="跟通知上寫的一樣" maxlength="20" autocomplete="name">
+  <input class="fld" id="lname" placeholder="照 EIP 承辦欄的全名" maxlength="20" autocomplete="name">
   <label for="lnick55">遊戲暱稱（不強制）</label>
   <input class="fld" id="lnick55" placeholder="在遊戲裡想叫什麼都可以" autocomplete="off">
   <p class="cap" id="lhint"></p><p class="err" id="lerr"></p>
@@ -36,7 +36,7 @@ body #hrgAsk .gb{background:#e6edfa}
   <h2 id="title55"></h2>
   <p id="body55">請打通知上寫的本名<br>想用暱稱，填下面那一格就好</p>
   <div class="row"><button type="button" class="btn" id="retry55">重新打本名</button>
-  <button type="button" class="btn ghost" id="student55">我是來上課的學員</button></div>
+  <button type="button" class="btn ghost" id="applyButton58">申請加入卡牌</button></div>
 </div></div>
 <style>
 #login label{display:block;margin:1em 0 .35em;font-weight:700}
@@ -51,14 +51,14 @@ body #hrgAsk .gb{background:#e6edfa}
  #login .fld::placeholder{color:#62718b}
 }
 </style>
-<div class="modal" id="off57" hidden><div class="mbox"><h2>遊戲現在沒有開放</h2><button id="again57">再試一次</button><button id="class57" class="ghost">我是來上課的學員</button></div></div></main>
+<div class="modal" id="off57" hidden><div class="mbox"><h2>遊戲現在沒有開放</h2><button id="again57">再試一次</button></div></div></main>
 <script>
 (function(){
 const $=s=>document.querySelector(s);
 function ls(k,v){try{if(v===undefined)return JSON.parse(localStorage.getItem(k));if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
 let S=ls('aifleet_me')||{},ME={},LOCAL=false,WANT_SV=false;
 const modal=(id,on)=>$('#'+id).hidden=!on;
-const endpoint="https://script.google.com/macros/s/AKfycbwKLFyBjzDlG6-Dm9PhR3XwYYW0FIkJgN2JO1LK8ugRsELl-HhGrJXYovhXQtRsrWoBgw/exec";
+const endpoint="https://script.google.com/macros/s/AKfycbwKLFyBjzDlG6-Dm9PhR3XwYYW0FIkJgN2JO1LK8ugRsELl-HhGrJXYovhXQtRsrWoBgw/exec";window.SITE_CONFIG={api:endpoint};
 function api(action,args,cb){
  const body=Object.assign({},args,{name:S.name,action});
  if(S.tcode)body.tcode=S.tcode;
@@ -76,18 +76,19 @@ function clip55(v){return Array.from(v.trim()).slice(0,12).join('').trim();}
 var field55=$('#lnick55');
 field55.oninput=function(e){if(!e.isComposing&&Array.from(this.value.trim()).length>12)this.value=clip55(this.value);};
 field55.oncompositionend=function(){this.oninput({});};
-function prompt57(n,nick,accept){
+/* 這個網址只給業務和主管。名單上沒有就直接填申請，柏翰通過就能玩。學員走課程網址，兩邊不互相提到 */
+function prompt57(n,nick){
  ls('aifleet_me',null);S={};modal('login',false);
  $('#title55').textContent='名單上找不到「'+n+'」';
- modal('missing55',true);$('#lgo').disabled=false;
+ $('#lgo').disabled=false;field55.value=nick||'';
+ if(window.apply58Open){window.apply58Open(n,'名單上還沒有「'+n+'」。名字打錯就改；沒錯就選學院送出，柏翰通過就能玩');return}
+ modal('missing55',true);
  $('#retry55').onclick=function(){
   modal('missing55',false);showLogin();
   field55.value=nick||(!/^[\u3400-\u9fff]{2,4}$/.test(n)?clip55(n):'');
   $('#lname').value='';$('#lname').focus();
  };
- $('#student55').onclick=function(){
-  modal('missing55',false);ls('aifleet_student57_'+n,true);accept();
- };
+ $('#applyButton58').onclick=function(){modal('missing55',false);window.apply58Open(n,'')};
  $('#retry55').focus();
 }
 
@@ -97,7 +98,7 @@ function enter(account,nick){
  function retry(msg){
   $('#lgo').disabled=false;showLogin();field55.value=nick;$('#lerr').textContent=msg;
  }
- api('login',{},r=>{
+ api('login',{from:'card'},r=>{
   if(current!==S)return;
   if(!r||!r.ok)return retry(r&&r.msg||'登入失敗');
   const save=()=>{ls('aifleet_me',S);if(nick)ls('aifleet_nick55_'+S.name,nick)};
@@ -109,11 +110,10 @@ function enter(account,nick){
    if(check?.code==='off'){
     modal('login',false);modal('off57',true);
     $('#again57').onclick=()=>{modal('off57',false);enter(current,nick)};
-    $('#class57').onclick=()=>{save();home()};return
+    return
    }
    if(check?.code!=='norole')return retry(check?.msg||'登入失敗，請再試一次');
-   if(ls('aifleet_student57_'+S.name)){save();return home()}
-   prompt57(S.name,nick,()=>{S=current;save();home()});
+   prompt57(S.name,nick);
   });
  });
 }
@@ -136,7 +136,7 @@ window.start57=()=>S.name?enter(S,''):showLogin();
 (function(){
 'use strict';
 if(document.body.classList.contains('voteonly'))return;
-var BUILD='b291462fcd',A=window.APP,C=window.CORE||{};
+var BUILD='544ca3eacc',A=window.APP,C=window.CORE||{};
 if(!A||!A.api)return;
 var busy=false,ready=false,auto=/[?&]game\b/.test(location.search)||/^#(?:game|hrg)(?:$|[/?&=])/i.test(location.hash),box=null,shown=false;
 function me(){try{return A.me()||{};}catch(e){return {};}}
@@ -194,7 +194,7 @@ function island53(){
  if(on){window.HRG_SOLO=1;if(!shown&&!busy&&!ready)auto=true;}
 }
 var shield53=document.createElement('style');
-shield53.textContent='body.cards53{background:#0a1d31!important}body.cards53>*:not(#hrg):not(#hrgAsk),body.cards53 #hrgNo,body.cards53 #hgX{display:none!important}body.cards53 #hrgAsk{background:#0a1d31!important}';
+shield53.textContent='body.cards53{background:#0a1d31!important}body.cards53>*:not(#hrg):not(#hrgAsk):not(#apply58),body.cards53 #hrgNo,body.cards53 #hgX{display:none!important}body.cards53 #hrgAsk{background:#0a1d31!important}';
 document.head.appendChild(shield53);
 function resume53(){if(only53()){island53();if(ready&&current53())window.HRG.open();}}
 window.addEventListener('popstate',resume53);
@@ -216,6 +216,7 @@ function shut(){if(!box||(only53()&&!ready)||(leaving53&&cardsOnly53))return;sho
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&box&&!box.hidden&&!busy)shut();});
 
 function ask(msg){var b=card('<small>第一次進來</small><h3>打你的通行碼</h3><p>柏翰給你的 6 個數字。打對一次，這支手機之後就不用再打</p><input id="hrgCode" inputmode="numeric" pattern="[0-9]*" autocomplete="off" maxlength="6" aria-label="通行碼"><div class="ge" role="alert">'+esc(msg||'')+'</div><div class="gr"><button type="button" id="hrgNo">先不要</button><button type="button" class="go" id="hrgGo">進入遊戲</button></div>');
+ if(window.apply58Open){var join=document.createElement('button');join.id='joinPhone58';join.textContent='申請加入卡牌';join.onclick=function(){window.apply58Open(me().name)};b.appendChild(join);}
  var i=b.querySelector('#hrgCode'),go=b.querySelector('#hrgGo');function send(){var v=i.value.replace(/\D/g,'');if(v.length<6){b.querySelector('.ge').textContent='通行碼是 6 個數字';i.focus();return;}go.disabled=true;getKey(v);}
  go.onclick=send;i.addEventListener('keydown',function(e){if(e.key==='Enter')send();});b.querySelector('#hrgNo').onclick=shut;setTimeout(function(){try{i.focus();}catch(e){}},120);}
 function loading(t,p){if(!box||!box.querySelector('.gb'))card('<small>人力發展遊戲</small><h3 id="hrgLt"></h3><p>第一次會久一點，之後就快了</p><div class="gb"><i></i></div>');box.querySelector('#hrgLt').textContent=t;box.querySelector('.gb i').style.width=Math.round(p*100)+'%';}
@@ -301,4 +302,103 @@ function crewOff(){crewKey='';if(crewShown&&window.ISLCREW){crewShown=false;wind
 window.HRGGATE={sync:sync,start:start,manager29:manager53,allowed28:function(){return ready&&!!role()&&lsG("hrg_owner")===me().name;}};
 sync();
 })();
-</script><script>window.start57();delete window.start57;</script></html>
+</script><section id="apply58" class="modal" role="dialog" aria-modal="true" aria-label="申請加入卡牌" hidden>
+<div class="mbox">
+<form id="form58">
+<h2>申請加入卡牌</h2><strong id="reason58" role="alert"></strong>
+<label for="name58">本名</label><input class="fld" id="name58" maxlength="20" autocomplete="name" required>
+<p>請照 EIP「承辦」欄寫全名，不要用暱稱。</p>
+<label for="school58">學院</label><select class="fld" id="school58" required><option value="">請選擇學院</option><option>中壢學院</option><option>中壢二部</option><option>中壢三部</option><option>台中學院</option><option>台中二部</option><option>台中三部</option><option>高雄建國</option></select>
+<button id="send58" class="btn">申請加入</button></form>
+<div id="wait58" hidden><h2>已經送出，等柏翰確認</h2><p>請用這支手機、同一個瀏覽器再打開</p><button class="btn" id="check58">看看通過了沒</button></div>
+<p id="msg58" aria-live="polite"></p><button class="btn ghost" id="exit58">重新打本名</button>
+</div></section>
+<style>
+#missing55 .row{display:grid;grid-template-columns:1fr;gap:10px}
+#apply58[hidden],#apply58 [hidden]{display:none!important}
+#apply58{position:fixed;inset:0;z-index:2147483646;place-items:center;background:#081633ed;overflow:auto;padding:16px;box-sizing:border-box;color:#ecf4ff}
+#apply58 .mbox{box-sizing:border-box;width:min(420px,100%);max-width:100%;padding:24px;border:1px solid #405979;border-radius:24px;background:#112442;color:#ecf4ff;box-shadow:0 12px 60px #08142f66;text-align:left}
+#apply58 h2{font-size:23px;line-height:1.4;margin:0 0 18px;color:white}
+#apply58 label{display:block;font-weight:bold;margin:.8em 0 .4em}
+#apply58 p{font-size:15px;line-height:1.65;color:#c8d9f2;margin:8px 0}
+#apply58 .fld,#apply58 button,#hrgAsk #joinPhone58{box-sizing:border-box;width:100%;font-size:16px;min-height:46px;border-radius:14px}
+#apply58 .fld{padding:10px 12px;background:#071934;color:white;border:1px solid #6787a7}
+#apply58 button,#hrgAsk #joinPhone58{margin-top:14px;background:#9cf4dc;color:#0a2f37;border:0;font-weight:bold;cursor:pointer}
+#apply58 #exit58{background:transparent;border:1px solid #577092;color:#d1e4fe}
+#apply58 #reason58,#apply58 #msg58{color:#ffcf9e}
+#review58 article{border:1px solid #5981a6;border-radius:16px;padding:16px;margin:12px 0;overflow-wrap:anywhere}
+#review58 select,.cx select.edit58{min-height:44px;color:white;background:#142747;border:1px solid #6481a9;border-radius:12px;padding:8px;font-size:16px}
+#review58 button:disabled{opacity:.45;cursor:not-allowed}
+#review58 .row{display:flex;flex-wrap:wrap;gap:8px}#review58 .chip{min-height:44px}
+#apply58{background:#edf3fc!important;color:#162b48}
+#apply58 .mbox{background:white;color:#162b48;border-color:#d6e1f1;box-shadow:0 16px 48px #324b7419}
+#apply58 h2{color:#162b48}#apply58 p{color:#4e6482}#apply58 .fld{background:#f8faff;color:#162b48;border-color:#bccbe0}
+#apply58 button,body #hrgAsk #joinPhone58{background:#3656bf;color:white}
+#apply58 #exit58{color:#244579;border-color:#bccbe0}#apply58 #msg58{color:#ab381d}#apply58 #reason58:not(:empty){display:block;margin:0 0 6px;padding:10px 12px;border-radius:12px;background:#e8eefb;color:#1f3768;font-weight:600;line-height:1.55}
+</style>
+<script>(function(){
+ const $=id=>document.getElementById(id),store=localStorage,key='card58_pending';
+ const get=()=>JSON.parse(store.getItem(key)||'null');
+ let timer,active=null,checking=false;
+ const tell=t=>$('msg58').textContent=t||'';
+ function view(wait){
+  const el=$('apply58');
+  if(el.parentNode!==document.body)document.body.appendChild(el);
+  el.hidden=false;el.style.display='grid';
+  $('form58').hidden=wait;$('wait58').hidden=!wait;
+  tell('');clearTimeout(timer);
+ }
+ function edit(name,school,reason){
+  active=null;view(false);$('name58').value=name;$('school58').value=school||'';
+  $('reason58').textContent=reason||'';$('name58').focus();
+ }
+ function random(){return Array.from(crypto.getRandomValues(new Uint8Array(16)),x=>x.toString(16).padStart(2,'0')).join('')}
+ async function post(data){
+  const controller=new AbortController(),t=setTimeout(()=>controller.abort(),25000);
+  try{return await (await fetch(window.SITE_CONFIG.api,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(data),signal:controller.signal})).json()}
+  catch(e){return {msg:'連不上伺服器，請檢查網路後再試一次'}}
+  finally{clearTimeout(t)}
+ }
+ function schedule(){
+  clearTimeout(timer);
+  if(active&&!document.hidden&&Date.now()-active.start<600000)timer=setTimeout(()=>{if(active&&!document.hidden&&Date.now()-active.start<600000)check()},30000)
+ }
+ function wait(item){active=item;view(true);$('check58').focus();schedule()}
+ async function check(){
+  const x=active;if(!x||checking||document.hidden)return;
+  if(get()?.id!==x.id)return location.reload();
+  checking=true;$('check58').disabled=true;
+  const r=await post({action:'game_status',id:x.id,name:x.name,token:x.token});
+  checking=false;$('check58').disabled=false;
+  if(active!==x||get()?.id!==x.id)return;
+  if(r.state==='approved'){
+   store.setItem('hrg_gcode_'+x.name,x.token);
+   store.setItem('aifleet_me',JSON.stringify({name:x.name}));
+   if(x.nick)store.setItem('aifleet_nick55_'+x.name,JSON.stringify(x.nick));
+   store.removeItem(key);active=null;location.replace(new URL('play.html',location.href).href);return;
+  }
+  if(r.state==='pending'||(!r.ok&&r.code!=='invalid')){tell(r.msg||'已經送出，等柏翰確認');schedule();return}
+  store.removeItem(key);
+  edit(x.name,x.school,r.state==='returned'?'名字跟 EIP 不一樣，請照承辦欄寫全名。':'請重新申請');
+ }
+ $('form58').onsubmit=async e=>{
+  e.preventDefault();if($('send58').disabled)return;
+  const name=$('name58').value.replace(/\s/g,''),school=$('school58').value;
+  if(!/^[\p{L}\p{M}·・]{2,20}$/u.test(name))return tell('請照 EIP「承辦」欄寫全名，不要用暱稱。');
+  $('send58').disabled=true;
+  try{
+   const device=store.card58_device||random();store.card58_device=device;
+   const r=await post({action:'game_apply',name,school,device});
+   if(!r.ok)return tell(r.msg);
+   const pending={id:r.id,token:r.token,name,school,nick:$('lnick55').value.trim(),start:Date.now()};
+   store.setItem(key,JSON.stringify(pending));wait(pending);
+  }catch(e){tell('請允許瀏覽器儲存資料')}finally{$('send58').disabled=false}
+ };
+ $('check58').onclick=check;
+ $('exit58').onclick=()=>{if($('send58').disabled)return;active=null;store.removeItem(key);store.removeItem('aifleet_me');location.replace(new URL('play.html',location.href).href)};
+ window.apply58Open=(name,why)=>{edit(name,'',why);$('school58').focus()};
+ document.addEventListener('visibilitychange',schedule);
+ window.addEventListener('storage',e=>{if(active&&e.key===key&&get()?.id!==active.id)location.reload()});
+ document.addEventListener('DOMContentLoaded',()=>{const x=get();if(x&&!window.APP?.me()?.tcode){wait(x);if(Date.now()-x.start<600000)check()}});
+})();
+</script><script>if(!localStorage.card58_pending)window.start57();delete window.start57;</script></html>
