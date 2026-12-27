@@ -4928,7 +4928,7 @@ function cards58(){
  var GM=AD.game||{on:false,list:[]},GL=GM.list||[],gN={'組長':0,'業務':0,'主管':0};GL.forEach(function(x){if(gN[x.role]!=null)gN[x.role]++;});
  h+='<div class="card2"><h4>人力發展遊戲</h4><p class="cap" style="margin:0">學生登入只看得到課程。名字加進下面這張名單的人，首頁才會多一顆「人力發展遊戲」，可以用通行碼或審核通過的手機進入。這張名單跟課程名單、梯次是分開的。</p>';
  h+='<div style="display:flex;flex-wrap:wrap;gap:.6rem 1rem;align-items:center;justify-content:space-between;border:1px solid '+(GM.on?'rgba(125,255,176,.45)':'rgba(255,90,95,.5)')+';border-radius:1rem;padding:.8rem 1rem;margin:.8rem 0;background:rgba(255,255,255,.03)"><div style="flex:1;min-width:14rem"><b style="display:flex;align-items:center;gap:.5rem;font-size:1rem"><i style="width:.6rem;height:.6rem;border-radius:50%;background:'+(GM.on?'#7dffb0':'#FF5A5F')+'"></i>遊戲：'+(GM.on?'開放中':'已關閉')+'</b><span class="cap" style="display:block;margin:.2rem 0 0">'+(GM.on?'名單上的人看得到遊戲。關掉後所有人都進不去，名單和通行碼都還在。':'現在只有你（老師密碼）進得去。打開後，名單上的人才看得到。')+'</span></div><button class="chip'+(GM.on?'':' pri')+'" data-cx="gon">'+(GM.on?'關閉遊戲':'打開遊戲')+'</button></div>';
- h+='<textarea class="fld" id="cxGNames" rows="3" placeholder="一行一個名字，要跟他登入時打的一樣&#10;王小明&#10;陳小美"></textarea><div class="row"><button class="btn" data-cx="gadd" data-v="業務">加成業務</button><button class="btn" data-cx="gadd" data-v="主管">加成主管</button></div><p class="cap">業務：電話約訪、情境對戰、族群攻略。主管：再加管理層晉升之路和管理卡圖鑑。</p>';
+ h+='<textarea class="fld" id="cxGNames" rows="3" placeholder="一行一個名字，要跟他登入時打的一樣&#10;王小明&#10;陳小美"></textarea><div class="row"><button class="btn" data-cx="gadd" data-v="業務">加成業務</button><button class="btn" data-cx="gadd" data-v="主管">加成主管</button></div><p class="cap">業務：電話約訪、情境演練、族群攻略。主管：再加管理層晉升之路和管理卡圖鑑。</p>';
  if(GL.length){h+='<div class="sum"><span>業務 <b>'+gN['業務']+'</b></span><span>組長 <b>'+gN['組長']+'</b></span><span>主管 <b>'+gN['主管']+'</b></span><button class="chip" data-cx="gall" style="margin-left:auto">複製全部的通行碼</button></div>'+GL.map(function(x){var o=x.role==='主管'?'業務':'主管';return '<div class="adlog" style="flex-wrap:wrap;gap:.4rem"><span><b>'+esc(x.name)+'</b>　<span style="color:var(--mut)">'+esc(x.role)+'</span>　<b style="letter-spacing:.12em;font-variant-numeric:tabular-nums">'+esc(x.code)+'</b></span>'+editSchool58(x)+'<span><button class="chip pri" data-cx="gcopy"  data-n="'+esc(x.name)+'">複製通知</button> <button class="chip" data-cx="grole" data-n="'+esc(x.name)+'" data-v="'+o+'">改成'+o+'</button> <button class="chip" data-cx="gcode" data-n="'+esc(x.name)+'">重發通行碼</button> <button class="chip" data-cx="gdel" data-n="'+esc(x.name)+'">拿掉</button></span></div>';}).join('');}
  else h+='<p class="cap">名單還是空的。</p>';
  h+='</div>';
@@ -7300,7 +7300,7 @@ window.__isl={openChat:function(a){openChat(a);},wr:function(){return [WR&&WR.st
 (function(){
 'use strict';
 if(document.body.classList.contains('voteonly'))return;
-var BUILD='f3e23e55d7',A=window.APP,C=window.CORE||{};
+var BUILD='91d947beac',A=window.APP,C=window.CORE||{};
 if(!A||!A.api)return;
 var busy=false,ready=false,auto=/[?&]game\b/.test(location.search)||/^#(?:game|hrg)(?:$|[/?&=])/i.test(location.hash),box=null,shown=false;
 function me(){try{return A.me()||{};}catch(e){return {};}}
