@@ -4914,7 +4914,7 @@ function adminHtml(mode){if(mode==='mat')return matHtml();if(!AD)return '<p clas
  return h+'</div>';}
 function cards58(){
  if(!AD)return '<p>讀取中…</p>';
- var h='<div class="cx">'+miss58Html()+'<div id="review58" class="card2"><h4>待審核</h4>';
+ var h='<div class="cx">'+todo58Html()+miss58Html()+'<div id="review58" class="card2"><h4>待審核</h4>';
  var rows=AD.game&&AD.game.pending||[];
  if(!rows.length)h+='<p>沒有待審核的申請</p>';
  else h+='<p class="note58 warn">先選對身分，再按通過。帶人的一定要選「主管」，選成業務或組長就看不到同仁的日報</p>';
@@ -4943,10 +4943,16 @@ function tip58(role,school,old){
 }
 /* 防呆：名單上沒選學院的人，拉到最上面直接補 */
 function no58(){return ((AD&&AD.game&&AD.game.list)||[]).filter(function(x){return !x.school&&!x.disabled;});}
+/* 還少做的事：一眼看到要處理幾件，點了跳到那一塊 */
+function todo58Html(){
+ var n=no58(),a=n.filter(function(x){return x.ask;}).length,p=((AD.game&&AD.game.pending)||[]).length,o=n.length-a,it=[];
+ if(p)it.push('<a style="color:#9fd0ff" href="#review58">'+p+' 位申請等你審核</a>');if(a)it.push('<a style="color:#9fd0ff" href="#miss58">'+a+' 位自己選了學院，等你確認</a>');if(o)it.push('<a style="color:#9fd0ff" href="#miss58">'+o+' 位還沒有學院</a>');
+ return '<div class="card2" id="todo58"><h4>還少做的事</h4>'+(it.length?'<ul style="margin:.4rem 0 0;padding-left:1.2rem;line-height:2;font-weight:700"><li>'+it.join('</li><li>')+'</li></ul>':'<p>都做完了，沒有少做的事</p>')+'</div>';
+}
 function miss58Html(){
- var n=no58(),m=n.filter(function(x){return x.role==='主管';}),o=n.filter(function(x){return x.role!=='主管';}),row=function(x){return '<div class="adlog"><b>'+esc(x.name)+'　<span style="color:var(--mut)">'+esc(x.role)+'</span></b>'+pick58(x)+'</div>';};
- if(!n.length)return '';
- return '<div class="card2" id="miss58"><h4>'+n.length+' 位還沒選學院</h4>'+(m.length?'<p class="note58 bad">'+m.length+' 位主管沒選學院，現在看不到任何同仁的日報。選他帶的那一家，選好馬上生效</p>'+m.map(row).join(''):'')+(o.length?'<p class="note58 warn">'+o.length+' 位業務、組長沒選學院。第一次拍照交日報時，畫面會請他自己選；先選好，他就不會選錯</p>'+o.map(row).join(''):'')+'</div>';
+ var all=no58(),q=all.filter(function(x){return x.ask;}),n=all.filter(function(x){return !x.ask;}),m=n.filter(function(x){return x.role==='主管';}),o=n.filter(function(x){return x.role!=='主管';}),row=function(x){return '<div class="adlog"><b>'+esc(x.name)+'　<span style="color:var(--mut)">'+esc(x.role)+'</span></b>'+pick58(x)+'</div>';};
+ if(!all.length)return '';
+ return '<div class="card2" id="miss58"><h4>'+all.length+' 位還沒選學院</h4>'+(q.length?'<p class="note58 warn">'+q.length+' 位自己選了學院，等你確認。對就按確認；不對就在右邊改成對的那一家</p>'+q.map(function(x){return '<div class="adlog"><b>'+esc(x.name)+'　<span style="color:var(--mut)">'+esc(x.role)+'</span>　他選：'+esc(x.ask)+'</b><span><button class="chip pri" data-cx="ask58ok" data-n="'+esc(x.name)+'" data-v="'+esc(x.ask)+'">確認是'+esc(x.ask)+'</button> '+pick58(x)+'</span></div>';}).join(''):'')+(m.length?'<p class="note58 bad">'+m.length+' 位主管沒選學院，現在看不到任何同仁的日報。選他帶的那一家，選好馬上生效</p>'+m.map(row).join(''):'')+(o.length?'<p class="note58 warn">'+o.length+' 位業務、組長沒選學院。他下次進遊戲時，畫面會請他自己選、再送給你確認；你先選好，他就不用選</p>'+o.map(row).join(''):'')+'</div>';
 }
 function pick58(x){
  return '<select class="edit58'+(x.school||x.disabled?'':' no58')+'" aria-label="'+esc(x.name)+'的學院" data-who="'+esc(x.name)+'" data-role="'+esc(x.role)+'"><option value="" disabled'+(x.school?'':' selected')+'>選學院</option>'+['中壢學院','中壢二部','中壢三部','台中學院','台中二部','台中三部','高雄建國'].map(function(t){return '<option'+(x.school===t?' selected':'')+'>'+t+'</option>'}).join('')+'</select>';
@@ -5003,6 +5009,7 @@ $('#abody').addEventListener('click',function(e){var b=e.target.closest('[data-c
   r.querySelectorAll('button,select').forEach(t=>t.disabled=true);
   api('game_review',{id:r.dataset.review,role,decision:k==='approve58'?'approved':'returned'},x=>{if(!x||!x.ok)C.toast(x?.msg||'請再試一次');adminLoad()});
  }else if(k==='disable58')act('game_disable',{who:b.dataset.n,disabled:b.dataset.stop==='1'});
+ else if(k==='ask58ok')act('game_school',{who:b.dataset.n,school:b.dataset.v},b.dataset.n+' 的學院是'+b.dataset.v);
  else if(k==='co'){A.setCohort(b.dataset.v);AD=null;adminLoad();}
  else if(k==='cur')act('cohort_set',{value:b.dataset.v},'「'+b.dataset.v+'」設成上課中的這一梯');
  else if(k==='day'){day=b.dataset.v;A.adminPaint();}
@@ -7293,7 +7300,7 @@ window.__isl={openChat:function(a){openChat(a);},wr:function(){return [WR&&WR.st
 (function(){
 'use strict';
 if(document.body.classList.contains('voteonly'))return;
-var BUILD='95e937b467',A=window.APP,C=window.CORE||{};
+var BUILD='8b283a6aa7',A=window.APP,C=window.CORE||{};
 if(!A||!A.api)return;
 var busy=false,ready=false,auto=/[?&]game\b/.test(location.search)||/^#(?:game|hrg)(?:$|[/?&=])/i.test(location.hash),box=null,shown=false;
 function me(){try{return A.me()||{};}catch(e){return {};}}
