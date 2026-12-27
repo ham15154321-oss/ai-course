@@ -1,0 +1,240 @@
+{
+  "intro": {
+    "day": [
+      {
+        "file": "素材/portSun.6d540ae1.jpg",
+        "bytes": 125897
+      },
+      {
+        "file": "素材/portSun.6abd4ee5.mp4",
+        "bytes": 138976
+      }
+    ],
+    "night": [
+      {
+        "file": "素材/port.9669068f.jpg",
+        "bytes": 216078
+      },
+      {
+        "file": "素材/port.aed4ef1e.mp4",
+        "bytes": 354422
+      }
+    ]
+  },
+  "home": {
+    "day": [
+      {
+        "file": "素材/guideSun.313b58f3.jpg",
+        "bytes": 270854
+      },
+      {
+        "file": "素材/guideSun.b6de4d8f.mp4",
+        "bytes": 234107
+      }
+    ],
+    "night": [
+      {
+        "file": "素材/port.9669068f.jpg",
+        "bytes": 216078
+      },
+      {
+        "file": "素材/port.aed4ef1e.mp4",
+        "bytes": 354422
+      }
+    ]
+  },
+  "scenes": {
+    "day": [
+      {
+        "file": "素材/pickSun.638b2e12.jpg",
+        "bytes": 127315
+      },
+      {
+        "file": "素材/pickSun.79d16a15.mp4",
+        "bytes": 222246
+      }
+    ],
+    "night": [
+      {
+        "file": "素材/pickMoon.9f938216.jpg",
+        "bytes": 152492
+      },
+      {
+        "file": "素材/pickMoon.f377fe72.mp4",
+        "bytes": 176958
+      }
+    ]
+  },
+  "deal": {
+    "day": [
+      {
+        "file": "素材/briefSun.465837e9.jpg",
+        "bytes": 196008
+      },
+      {
+        "file": "素材/briefSun.fb506a63.mp4",
+        "bytes": 142743
+      }
+    ],
+    "night": [
+      {
+        "file": "素材/briefMoon.a407ebd8.jpg",
+        "bytes": 224947
+      },
+      {
+        "file": "素材/briefMoon.72212e31.mp4",
+        "bytes": 206533
+      }
+    ]
+  },
+  "ringing": {
+    "day": [
+      {
+        "file": "素材/cmdSun.3d275884.jpg",
+        "bytes": 149586
+      },
+      {
+        "file": "素材/cmdSun.5fb5d228.mp4",
+        "bytes": 137417
+      }
+    ],
+    "night": [
+      {
+        "file": "素材/cmdMoon.cbac7d45.jpg",
+        "bytes": 173297
+      },
+      {
+        "file": "素材/cmdMoon.16212c73.mp4",
+        "bytes": 164060
+      }
+    ]
+  },
+  "call": {
+    "day": [
+      {
+        "file": "素材/officeSun.d0ba6efd.jpg",
+        "bytes": 200362
+      },
+      {
+        "file": "素材/officeSun.19c2f7b7.mp4",
+        "bytes": 255333
+      }
+    ],
+    "night": [
+      {
+        "file": "素材/office.519567f4.jpg",
+        "bytes": 277612
+      },
+      {
+        "file": "素材/office.ea5d4a70.mp4",
+        "bytes": 743694
+      }
+    ]
+  },
+  "duel": {
+    "day": [
+      {
+        "file": "素材/cmdSun.3d275884.jpg",
+        "bytes": 149586
+      },
+      {
+        "file": "素材/cmdSun.5fb5d228.mp4",
+        "bytes": 137417
+      }
+    ],
+    "night": [
+      {
+        "file": "素材/arena.223136b3.jpg",
+        "bytes": 307296
+      },
+      {
+        "file": "素材/arena.682eea9a.mp4",
+        "bytes": 1157932
+      }
+    ]
+  },
+  "setup": {
+    "day": [
+      {
+        "file": "素材/match.f8b52a29.jpg",
+        "bytes": 25017
+      }
+    ],
+    "night": [
+      {
+        "file": "素材/match.f8b52a29.jpg",
+        "bytes": 25017
+      }
+    ]
+  },
+  "result": {
+    "day": [
+      {
+        "file": "素材/scoreSun.befc7298.jpg",
+        "bytes": 191367
+      },
+      {
+        "file": "素材/scoreSun.64cd5625.mp4",
+        "bytes": 307367
+      }
+    ],
+    "night": [
+      {
+        "file": "素材/scoreMoon.80ec3545.jpg",
+        "bytes": 177007
+      },
+      {
+        "file": "素材/scoreMoon.92ce0d32.mp4",
+        "bytes": 320683
+      }
+    ]
+  },
+  "award": {
+    "day": [
+      {
+        "file": "素材/reward.d78cdd79.jpg",
+        "bytes": 57213
+      },
+      {
+        "file": "素材/reward.772b2443.mp4",
+        "bytes": 845624
+      }
+    ],
+    "night": [
+      {
+        "file": "素材/reward.d78cdd79.jpg",
+        "bytes": 57213
+      },
+      {
+        "file": "素材/reward.772b2443.mp4",
+        "bytes": 845624
+      }
+    ]
+  },
+  "other": {
+    "day": [
+      {
+        "file": "素材/guideSun.313b58f3.jpg",
+        "bytes": 270854
+      },
+      {
+        "file": "素材/guideSun.b6de4d8f.mp4",
+        "bytes": 234107
+      }
+    ],
+    "night": [
+      {
+        "file": "素材/guideMoon.e8bb0e39.jpg",
+        "bytes": 216123
+      },
+      {
+        "file": "素材/guideMoon.dd51b95c.mp4",
+        "bytes": 214807
+      }
+    ]
+  },
+  "flyby": {
+    "file": "素材/flyby.5cd529bb.mp4",
+    "bytes": 1821824
+  }
+}

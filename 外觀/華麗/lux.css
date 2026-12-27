@@ -1,0 +1,73 @@
+#hrg[data-view=lux]{
+ --glass:rgba(12,29,57,.91);--rim:#95daff66;--ice:#eaf8ff;--glow:0 8px 22px #04173226;--radius:20px;--veil:linear-gradient(#0516374d,#061a34aa)
+}
+#hrg[data-view=lux][data-th=day]{--glass:#ffffffed;--rim:#abd5ee;--ice:#132947;--veil:linear-gradient(#dbeef64d,#b8daecad)}
+#hrg[data-view=lux] :is(#hgPhone,#hgBattle,#hgLobby).on{background:var(--veil),var(--vista) center/cover fixed,var(--glass);color:var(--ice)}
+#hrg[data-view=lux] #hgLobby :is(.area49,.jump49,.hg-me){background:var(--glass);border:1px solid var(--rim);box-shadow:var(--glow);border-radius:var(--radius)}
+#hrg[data-view=lux] #hgPhone .hg-wrap,#hrg[data-view=lux] #hgBattle .hg-wrap{background:var(--glass);box-shadow:var(--glow);border-radius:var(--radius)}
+#hrg[data-view=lux] .orbit62{height:min(21dvh,238px);border-radius:var(--radius);position:relative;overflow:hidden;background:var(--vista) center 48%/cover;isolation:isolate;border:1px solid var(--rim);box-shadow:var(--glow);display:grid;place-items:center;flex:none}
+#hrg[data-view=lux] .orbit62 :is(canvas,video,img){position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none}
+#hrg[data-view=lux] .orbit62 video{object-fit:cover;z-index:-1}
+#hrg[data-view=lux] .orbit62[hidden],#hrg[data-view=lux] .orbit62 [hidden]{display:none}
+#hrg[data-view=lux][data-room=duel] .orbit62{height:min(15dvh,138px)}
+#hrg[data-view=lux] .assist62{position:relative;display:block;margin:6px 0 4px auto;z-index:2;font-size:14px;min-height:44px;border:1px solid var(--rim);border-radius:16px;color:var(--ice);background:var(--glass);padding:6px 12px}
+#hrg[data-view=lux] .soft62{padding:12px;background:var(--glass);color:var(--ice);position:absolute;inset:12% auto auto 5%;z-index:999;border-radius:var(--radius)}
+#hrg[data-view=lux] .soft62 button{min-height:44px;font:inherit}
+#hrg[data-view=lux] .hg-scr :where(p,button){font-size:max(13px,1rem)}
+@media(min-width:1200px){#hrg[data-view=lux] :is(.jump49,.gd-tabs) button{min-height:52px;font-size:20px}}
+@media(prefers-reduced-motion:no-preference){#hrg[data-view=lux] .hg-sleeve:has(.hc.flip){animation:launch62 .41s ease-out}
+@keyframes launch62{from{opacity:.08;translate:0 -12px;rotate:-3deg}}}
+@media(prefers-reduced-motion:reduce){#hrg[data-view=lux] .orbit62{animation:fade62 .18s linear}@keyframes fade62{from{opacity:0}}}
+
+#hrg[data-view=lux] .hg-top>.orbit62{position:absolute;left:46%;top:5px;width:46px;height:46px;border-radius:50%;pointer-events:none}
+#hrg[data-view=lux] #hgDealGo{scroll-margin-bottom:78px}
+#hrg[data-view=lux] #hgDealGo button{scroll-margin-bottom:78px}
+#hrg .hg-brand .t2{display:none}
+@media(min-width:1101px){
+#hrg[data-view=lux] #hgLobby .hg-lobby:has(>.orbit62:not([hidden])){display:grid;grid-template-columns:36% minmax(0,1fr);gap:12px;align-items:stretch}
+#hrg[data-view=lux] #hgLobby .hg-lobby>*{grid-column:1/-1;min-width:0}
+#hrg[data-view=lux] #hgLobby .hg-lobby>.orbit62:not([hidden]){grid-column:1;grid-row:1;height:clamp(350px,40dvh,442px);margin:0}
+#hrg[data-view=lux] #hgLobby .hg-lobby>.hg-me{grid-column:2;grid-row:1;margin:0}
+#hrg[data-view=lux] #hgLobby .hg-me .who{text-align:left}
+#hrg[data-view=lux] #hgLobby .hg-me .lv{justify-content:flex-start;text-align:left}
+}
+#hrg[data-view=lux] #hgLobby .orbit62{background:radial-gradient(ellipse at 52% 38%,#6c9bbc,#25476a 57%,#091d37)}
+#hrg[data-view=lux] #hgLobby .orbit62 video{opacity:.37}
+#hrg[data-view=lux] .orbit62 canvas{z-index:1}
+
+
+ #hrg[data-view=lux] #hgPhone .hg-wrap:has(#hgDB){background:var(--glass);color:var(--ice);border-radius:var(--radius)}
+ #hrg[data-view=lux] #hgPhone :is(#hgDealC,#hgReg29,.hg-cap,.hg-kick),#hrg[data-view=lux] #hgPhone :is(#hgDealC,#hgReg29) :where(span,b,small){color:var(--ice);opacity:1}
+ #hrg[data-view=lux] #hgPhone #hgDealC{background:var(--glass);border-radius:12px;padding:6px 10px}
+ #hrg[data-view=lux][data-th=day] #hgLobby .orbit62{background:radial-gradient(ellipse at 52% 42%,#fffaf0 0%,#d2ecfa 54%,#a5c9e3)}
+#hrg[data-view=lux][data-th=day] #hgLobby .orbit62:before{background:none}
+#hrg[data-view=lux][data-th=day] #hgLobby .orbit62 video{opacity:.13;mix-blend-mode:screen}
+@media(min-width:1101px){
+ #hrg[data-view=lux][data-room=duel] .orbit62{height:clamp(246px,28dvh,264px);margin-block:0 8px}
+}
+@media(max-width:760px){
+ #hrg[data-view=lux] :is(#hgPhone .hg-wrap:has(#hgDB),#hgBattle .hg-wrap){box-sizing:border-box;padding-inline:16px;max-width:100%}
+}
+
+@media(min-width:1101px){
+ #hrg[data-view=lux] #hgBattle .hg-wrap:has(#hgTbl):has(#hgClk){display:grid;grid-template-columns:minmax(0,1fr) minmax(224px,24%);column-gap:14px}
+ #hrg[data-view=lux] #hgBattle .hg-wrap:has(#hgClk)>:is(.hg-row,.orbit62,#hgInfo){grid-column:1/-1}
+ #hrg[data-view=lux] #hgBattle .hg-wrap:has(#hgClk)>.hg-3d{grid-area:3/1;min-width:0}
+ #hrg[data-view=lux] #hgBattle .hg-wrap:has(#hgClk)>#hgStage{grid-area:3/2;align-self:center;padding:6px}
+ #hrg[data-view=lux] #hgBattle .hg-wrap:has(#hgClk)>#hgStage .hg-phase{margin-top:0}
+}
+@media(max-width:420px){#hrg[data-view=lux] #hgBattle .hg-wrap:has(#hgTbl) .hg-3d{zoom:.9}}
+
+#hrg .ridge67{display:none}
+@media(min-width:761px){
+ #hrg[data-view=lux] #hgLobby .ridge67{display:block;position:absolute;inset:0;pointer-events:none;z-index:0;color:#466586}
+ #hrg #hgLobby .ridge67:before{content:"";position:absolute;top:34%;left:0;right:0;height:1px;background:linear-gradient(to right,currentColor,transparent 28%,transparent 72%,currentColor);opacity:.65}
+ #hrg #hgLobby .ridge67 svg{display:block;position:absolute;bottom:65.5%;left:3%;width:14%;height:auto;fill:currentColor;stroke:currentColor;stroke-width:.8px;stroke-linejoin:round}
+ #hrg #hgLobby .ridge67 svg+svg{left:auto;right:3%;width:13%;transform:scaleX(-1)}
+ #hrg[data-th=night] #hgLobby .ridge67{color:#ffd280}
+ #hrg[data-th=night] #hgLobby .ridge67 svg{fill:#1a3454;stroke-width:2.8px}
+}
+@media(max-width:760px){#hrg .ridge67{display:none!important}}
+#hrg .orbit62 canvas{position:relative;z-index:1}
+#hrg[data-view=lux][data-room=ringing] .orbit62{height:min(29dvh,266px)}
+@media(prefers-reduced-motion:reduce){#hrg[data-view=lux] .orbit62{animation:none}}
