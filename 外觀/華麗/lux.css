@@ -383,3 +383,107 @@
 #hrg[data-view=lux]:is([data-room=duel],[data-room=award]) #hgBattle .hg-res .hg-awards .picks{min-width:0;max-width:100%;width:100%}
 #hrg[data-view=lux]:is([data-room=duel],[data-room=award]) #hgBattle .hg-res .hg-awards .picks button{min-width:0;padding-inline:2px;font-size:12px}
 }
+
+#hrg .last73 summary{cursor:pointer;padding:4px;color:var(--tone);background:var(--paper);text-align:center;font-weight:650}
+#hrg .last73[open]{padding-bottom:8px}
+#hrg .last73[open] summary{margin-bottom:4px}
+@media(max-width:760px){#hrg #hgBattle .panel72 .last73 tbody tr{display:block}}
+
+#hrg[data-view=lux] #hgMgr .hgm-intro{max-width:1240px;width:98%;margin:auto;padding:12px;display:grid;grid-template-columns:minmax(0,42fr) minmax(0,58fr);align-content:center;gap:10px 24px}
+#hrg[data-view=lux] #hgMgr .hgm-intro>*{grid-column:2;margin:0!important;min-width:0}
+#hrg[data-view=lux] #hgMgr .hgm-intro>.stairs38{grid-column:1;grid-row:1/9;width:100%;align-self:center;box-shadow:0 10px 36px #14284612}
+#hrg[data-view=lux] #hgMgr .hgm-intro .hgm-team{margin:auto!important;max-height:14vh;max-width:100%}
+#hrg[data-view=lux] #hgMgr .hgm-intro .hg-h{font-size:clamp(24px,2.3vw,39px)}
+#hrg[data-view=lux] #hgMgr .hgm-intro .hgm-rule>div{font-size:clamp(15px,1.15vw,19px);padding:9px}
+#hrg[data-view=lux] #hgMgr .hgm-intro .hg-cap{font-size:clamp(16px,1.2vw,21px);line-height:1.45}
+#hrg[data-view=lux] #hgMgr .hg-wrap:has(#hgMgG){display:flex;flex-direction:column}
+#hrg[data-view=lux] #hgMgr .hg-wrap:has(#hgMgG) .stairs38{order:2}
+#hrg[data-view=lux] #hgMgr #hgMgG{align-items:start}
+#hrg[data-view=lux] #hgMan .man-body :is(p,li){line-height:1.58}
+#hrg[data-view=lux] #hgDaily .dy-top .hg-h{margin:0;font-size:clamp(23px,2.4vw,38px)}
+#hrg[data-view=lux] #hgDaily .dy-top .hg-cap,#hrg[data-view=lux] #hgDaily .dy-note{margin:5px 0}
+#hrg[data-view=lux] #hgDaily .dy-card:has(#dySend){padding:12px 16px}
+#hrg[data-view=lux] #hgDaily .dy-card:has(#dySend)>*{margin-block:4px}
+#hrg[data-view=lux] #hgDaily #dySend{padding:8px 22px;min-height:44px;min-width:144px}
+#hrg[data-view=lux] #hgDaily #hgDyText{height:112px;min-height:92px}
+#hrg[data-view=lux] #hgDaily .hg-dy-example{margin:4px 0;line-height:1.35}
+#hrg[data-view=lux] #hgLobby .jump49 button{min-height:42px}
+#hrg[data-view=lux] #hgLobby .area49[data-zone=group]{scroll-margin-top:65px}
+#hrg[data-view=lux] #hgBattle .hg-wrap:has(#hgJ) #hgStage .hg-jr .cks button{min-height:34px}
+@media(min-width:900px){
+#hrg[data-view=lux] #hgLobby .hg-lobby>.orbit62:not([hidden]){height:clamp(260px,35vh,380px)}
+#hrg[data-view=lux] #hgLobby .hg-me :is(button,.lv){font-size:clamp(16px,1.15vw,20px)}
+#hrg[data-view=lux] #hgDaily .dy{max-width:1260px;padding-block:10px}
+#hrg[data-view=lux] #hgDaily .dy-card:has(#hgDyEntry:not([hidden])){display:grid;grid-template-columns:1fr 1.3fr;gap:4px 24px;align-items:center}
+#hrg[data-view=lux] #hgDaily .dy-card:has(#hgDyEntry:not([hidden]))>*{grid-column:1}
+#hrg[data-view=lux] #hgDaily #hgDyEntry:not([hidden]){grid-column:2!important;grid-row:1/5!important;align-self:start}
+#hrg[data-view=lux] #hgDaily .dy-card:has(#hgDyEntry:not([hidden])) .hg-dy-notice{grid-row:3;line-height:1.45}
+#hrg[data-view=lux] #hgDaily .dy-card:has(#hgDyEntry:not([hidden])) #dySend{grid-column:2;grid-row:5}
+#hrg[data-view=lux] #hgDaily .dy-card:has(#hgDyEntry:not([hidden])) .dy-l:has(#dyAskI){grid-row:5}
+#hrg[data-view=lux] #hgDaily #hgDyText{height:145px}
+#hrg[data-view=lux] #hgMan .man-body :is(p,li){font-size:clamp(16px,1.19vw,21px)}
+#hrg[data-view=lux] #hgWd .hg-pilot-label{font-size:15px}
+#hrg[data-view=lux] #hgBattle .hg-wrap:has(#hgJ) #hgStage .hg-jr{margin-block:1px;padding:3px}
+#hrg[data-view=lux] #hgBattle .hg-wrap:has(#hgJ) #hgStage .hg-vote button{min-height:30px;padding-block:3px}
+}
+@media(max-height:720px) and (min-width:900px){
+#hrg[data-view=lux] #hgBattle .hg-res .hg-awards .hg-aw{padding:2px}
+#hrg[data-view=lux] #hgBattle .hg-res .hg-awards{margin:1px auto}
+#hrg[data-view=lux] #hgBattle .hg-res .hg-row:has(#hgRe){margin-top:1px!important}
+#hrg[data-view=lux] #hgBattle .hg-res .hg-kick{position:absolute;left:4%;top:10px}
+#hrg[data-view=lux] #hgBattle .hg-res{position:relative}
+}
+@media(max-width:760px){
+#hrg[data-view=lux] #hgMgr .hgm-intro{display:flex;flex-direction:column;gap:10px;padding:6px}
+#hrg[data-view=lux] #hgMgr .hgm-intro>.stairs38{order:3}
+#hrg[data-view=lux] #hgWd .wd-body{grid-template-rows:24% minmax(0,1fr)}
+#hrg[data-view=lux] #hgWd .wd-nm{padding:4px 12px}
+#hrg[data-view=lux] #hgWd .hg-pilot-row.nine69 .hg-pilot-art{height:60px}
+#hrg[data-view=lux] #hgWd .hg-pilot-row.nine69 .hg-pilot-label{font-size:13px;padding-bottom:4px}
+#hrg[data-view=lux] #hgDaily .dy-top{gap:4px}
+#hrg[data-view=lux] #hgDaily .dy-top>div:first-child{position:relative}
+#hrg[data-view=lux] #hgDaily #historyDaily30{position:absolute;right:0;top:0;padding:4px 8px;min-height:38px;font-size:14px}
+#hrg[data-view=lux] #hgDaily .dy-card:has(#dySend){padding:7px 10px}
+#hrg[data-view=lux] #hgDaily :is(.dy-note,.dy-l,.hg-dy-notice,.hg-dy-example){font-size:14px;line-height:1.35}
+#hrg[data-view=lux] #hgDaily #hgDyText{height:93px}
+#hrg[data-view=lux] #hgDaily #dySend{width:70%;margin-right:22%}
+}
+@media(prefers-reduced-motion:reduce){
+#hrg[data-view=lux] :is(#hgMan,#hgWd,#hgLobby,#hgPhone,#hgMgr,#hgDaily) *{transition-duration:0s!important;animation-duration:.001s!important;animation-iteration-count:1!important;scroll-behavior:auto!important}
+}
+#hrg[data-view=lux]:has(#hgPhone.on) .hg-strike{display:none!important}
+@media(max-width:760px){
+#hrg[data-view=lux] #hgDaily .dy-top .hg-h{font-size:21px;margin-bottom:9px}
+#hrg[data-view=lux] #hgDaily .dy-top .hg-cap{font-size:14px;line-height:1.25}
+}
+@media(min-width:900px) and (max-height:720px){
+#hrg[data-view=lux] #hgDaily #hgDyText{height:92px!important}
+#hrg[data-view=lux] #hgDaily .dy-card:has(#dySend){padding-block:5px;row-gap:0}
+#hrg[data-view=lux] #hgDaily .dy-card:has(#dySend)>*{margin-block:2px}
+#hrg[data-view=lux] #hgDaily .dy-top{flex-wrap:nowrap;align-items:center}
+#hrg[data-view=lux] #hgDaily .dy-top>div:first-child{max-width:54%}
+}
+@media(max-width:760px){
+#hrg[data-view=lux] #hgDaily .dy-card:has(#dySend)>*{margin-block:2px}
+#hrg[data-view=lux] #hgDaily #hgDyText{min-height:86px;height:86px}
+}
+
+/* iOS: remove the entire nested 3D chain after reveal; never expose a back early. */
+#hrg :is(#hgDB,#hgTbl).flat,
+#hrg :is(#hgDB,#hgTbl) .hg-sleeve:has(.safe62:not(.flip)),
+#hrg :is(#hgDB,#hgTbl) .hc.safe62:not(.flip),
+#hrg :is(#hgDB,#hgTbl) .hc.safe62:not(.flip) .fc{
+ transform-style:flat!important;perspective:none!important;transform:none!important;
+ backface-visibility:visible!important;-webkit-backface-visibility:visible!important;
+ animation:none!important;transition:none!important;will-change:auto!important;
+ mask:none!important;-webkit-mask:none!important;mix-blend-mode:normal!important;filter:none!important;opacity:1!important}
+#hrg :is(#hgDB,#hgTbl) .hc.safe62:not(.flip) :is(.bk,.glow){display:none!important}
+#hrg :is(#hgDB,#hgTbl) .hc.safe62:not(.flip) .fc{visibility:visible!important;display:block!important;overflow:visible!important;background:#fff!important}
+#hrg :is(#hgDB,#hgTbl) .hc.safe62:not(.flip) .fc::after{content:none!important}
+#hrg :is(#hgDB,#hgTbl) .hc.rescue73:not(.flip) .fc :is(.art,.nm,.gw,.kw,.hmd,img,svg,.emo,.hlb,span){
+ visibility:visible!important;opacity:1!important;filter:none!important;animation:none!important;
+ mix-blend-mode:normal!important;mask:none!important;-webkit-mask:none!important;backface-visibility:visible!important}
+#hrg :is(#hgDB,#hgTbl) .hc.rescue73:not(.flip) .fc .nm{display:block!important;color:#151a22!important;-webkit-text-fill-color:#151a22!important}
+#hrg :is(#hgDB,#hgTbl) .hc.rescue73:not(.flip) .fc .art{display:grid!important}
+#hrg :is(#hgDB,#hgTbl) .hc.rescue73:not(.flip) .art :is(img,svg,.emo){display:block!important}
+

@@ -24,29 +24,12 @@
  #hrg[data-view=lite] .hgm-intro .stairs38{align-self:stretch;max-width:none;width:100%;margin-inline:0;text-align:left}
 }
 /* 多個詞共用說明區時，用核心既有的無障礙名稱顯示詞條。 */
-#hrg[data-view=lite] .hint33{vertical-align:middle;min-width:44px;min-height:44px;align-items:center;justify-content:center}
-#hrg[data-view=lite] .hg-man :has(>button.hint33~button.hint33)>button.hint33,
-#hrg[data-view=lite] #mvCoach28 section>button.hint33{
+#hrg[data-view=lite] .hint33:not(#hgMv *,#mvCoach28 *){vertical-align:middle;min-width:44px;min-height:44px;align-items:center;justify-content:center}
+#hrg[data-view=lite] .hg-man :has(>button.hint33~button.hint33)>button.hint33{
  display:inline-flex;vertical-align:middle;font-size:0;border:0;background:none;border-radius:6px;width:auto;min-height:44px;margin:0 3px;padding:0 4px}
-#hrg[data-view=lite] .hg-man :has(>button.hint33~button.hint33)>button.hint33::after,
-#hrg[data-view=lite] #mvCoach28 section>button.hint33::after{
+#hrg[data-view=lite] .hg-man :has(>button.hint33~button.hint33)>button.hint33::after{
  content:attr(aria-label);font-size:14px;line-height:1.5;text-decoration:underline dashed;text-underline-offset:.27em}
 #hrg[data-view=lite] .hint33:focus-visible{outline:3px solid #249bd7;outline-offset:1px}
-#hrg[data-view=lite] #mvCoach28 section{display:flex;flex-direction:column;align-items:stretch}
-#hrg[data-view=lite] #mvCoach28 section>footer{order:5;align-items:center}
-#hrg[data-view=lite] #mvCoach28 section>button.hint33{align-self:flex-start}
-#hrg[data-view=lite] #mvCoach28 .mv-flow28{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:start;padding:12px 2px;gap:0}
-#hrg[data-view=lite] #mvCoach28 .mv-flow28>span{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;min-width:0;line-height:44px;text-align:center;font-size:13px;white-space:nowrap}
-#hrg[data-view=lite] #mvCoach28 .mv-flow28>span>i{flex:none;margin:calc((30px - var(--size)) / 2) auto}
-#hrg[data-view=lite] #mvCoach28 .mv-flow28>span:has(.hint33){text-decoration:underline dashed;text-underline-offset:5px}
-#hrg[data-view=lite] #mvCoach28 .mv-flow28 .hint33{position:absolute;inset:30px 0 auto 0;margin:auto;width:100%;height:44px;background:none;font-size:0;border:0;border-radius:6px}
-#hrg[data-view=lite] #mvCoach28 .mv-flow28:has(.hintText33:not([hidden])){padding-bottom:0}
-#hrg[data-view=lite] #mvCoach28 .mv-flow28>span:has(.hintText33:not([hidden])){padding-bottom:0}
-#hrg[data-view=lite] #mvCoach28 .mv-flow28 .hintText33:not([hidden]){align-self:flex-start;box-sizing:border-box;width:500%;max-width:none;text-align:left}
-#hrg[data-view=lite] #mvCoach28 .mv-flow28>span:nth-child(2) .hintText33{transform:translateX(-20%)}
-#hrg[data-view=lite] #mvCoach28 .mv-flow28>span:nth-child(4) .hintText33{transform:translateX(-60%)}
-#hrg[data-view=lite] #mvCoach28 .mv-flow28>span:nth-child(5) .hintText33{transform:translateX(-80%)}
-#hrg[data-view=lite] #mvCoach28 .mv-flow28 .hintText33{white-space:normal;font-size:14px;line-height:1.5}
 #hrg[data-view=lite] .hg-picks29:has([data-person30]){display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 #hrg[data-view=lite] .hg-picks29 [data-person30]{min-width:0;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:6px;padding:8px 4px;text-align:center;white-space:normal;overflow-wrap:anywhere;line-height:1.35;font-size:14px}
 #hrg[data-view=lite] .hg-picks29 [data-person30] .hg-face{width:min(15vw,76px)}
@@ -72,10 +55,9 @@ body:has(#hrg[data-view=lite] :is(#hgMan,#hgMv,.hg-pane29):not([inert])) :is(#te
 /* 保留卡面縮圖及日報內部原比例。 */
 #hrg[data-view=lite] :is(.hg-kick,.hg-bk em,.hg-dk em,.hg-sn b,.hg-sn.s-now,#hgRd,.hg-cap,.hg-deck .dcap,.hg-man .meta span,.hg-man .meta i,.hg-man .meta,.hg-man .meta b){font-size:13px!important}
 #hrg[data-view=lite] #hgLobby .hg-mode .meta span{font-size:13px!important}
-#hrg[data-view=lite] #mvCoach28 .mv-flow28>span:nth-child(3) .hintText33{transform:translateX(-40%)}
-#hrg[data-view=lite] :is(#hgMgGo,.hgm-next,#hgWarmNext,#hgMgN,#hgMgA,#mvLearn28,#hgRun28,#mvGo,#hgSayOk,#hgAgain,#hgPickDeal,#hgRv,[data-stay30],#hgCeOk){
+#hrg[data-view=lite] :is(#hgMgGo,.hgm-next,#hgWarmNext,#hgMgN,#hgMgA,#hgRun28,#hgSayOk,#hgAgain,#hgPickDeal,#hgRv,[data-stay30],#hgCeOk){
  background:#135eaa!important;color:#fff!important;border-color:#135eaa!important;text-shadow:none;box-shadow:none}
-#hrg[data-view=lite] :is(#mvSkip28,#hgMgDk,#hgLobby .again33,.man-inl){
+#hrg[data-view=lite] :is(#hgMgDk,#hgLobby .again33,.man-inl){
  background:white!important;color:#16365a!important;border-color:#9bb4ce!important;text-shadow:none;box-shadow:none}
 
 body:has(#hrg[data-view=lite][data-th=night]) :is(#hrg .hg-me,dialog[open]) img[src$="/fox31_m.webp"]{content:url("../靜態角色/fox31_m_night.webp")}
@@ -181,3 +163,16 @@ body:has(#hrg[data-view=lite][data-th=night]) :is(#hrg .hg-me,dialog[open]) img[
 #hrg[data-view=lite][data-th=night]:has(.hg-me img:is([src*="fox_mid_m_"],[src*="fox31_m.webp"],[src*="fox31_m_"])){--cue-idle:url("../靜態角色/fox_mid_m_night_idle_2.webp");--cue-happy:url("../靜態角色/fox_mid_m_night_happy_2.webp");--cue-encourage:url("../靜態角色/fox_mid_m_night_encourage_2.webp");}
 #hrg[data-view=lite][data-th=day]:has(.hg-me img:is([src*="fox_mid_f_"],[src*="fox31_f.webp"],[src*="fox31_f_"])){--cue-idle:url("../靜態角色/fox_mid_f_day_idle_2.webp");--cue-happy:url("../靜態角色/fox_mid_f_day_happy_2.webp");--cue-encourage:url("../靜態角色/fox_mid_f_day_encourage_2.webp");}
 #hrg[data-view=lite][data-th=night]:has(.hg-me img:is([src*="fox_mid_f_"],[src*="fox31_f.webp"],[src*="fox31_f_"])){--cue-idle:url("../靜態角色/fox_mid_f_night_idle_2.webp");--cue-happy:url("../靜態角色/fox_mid_f_night_happy_2.webp");--cue-encourage:url("../靜態角色/fox_mid_f_night_encourage_2.webp");}
+
+/* iOS: remove the entire nested 3D chain after reveal; never expose a back early. */
+#hrg[data-view=lite] :is(#hgDB,#hgTbl).flat,
+#hrg[data-view=lite] :is(#hgDB,#hgTbl) .hg-sleeve:has(:not(.flip)),
+#hrg[data-view=lite] :is(#hgDB,#hgTbl) .hc:not(.flip),
+#hrg[data-view=lite] :is(#hgDB,#hgTbl) .hc:not(.flip) .fc{
+ transform-style:flat!important;perspective:none!important;transform:none!important;
+ backface-visibility:visible!important;-webkit-backface-visibility:visible!important;
+ animation:none!important;transition:none!important;will-change:auto!important;
+ mask:none!important;-webkit-mask:none!important;mix-blend-mode:normal!important;filter:none!important;opacity:1!important}
+#hrg[data-view=lite] :is(#hgDB,#hgTbl) .hc:not(.flip) :is(.bk,.glow){display:none!important}
+#hrg[data-view=lite] :is(#hgDB,#hgTbl) .hc:not(.flip) .fc{visibility:visible!important;display:block!important;overflow:visible!important;background:#fff!important}
+#hrg[data-view=lite] :is(#hgDB,#hgTbl) .hc:not(.flip) .fc::after{content:none!important}
