@@ -261,7 +261,7 @@ if(L.job&&L.job!=='none'&&K){
  K.dispose(donor)
 }
 const baseScale=root.scale.clone()
-let last=-1,prev='',start=0
+let last=-1,prev='',start=0,home76=null;const s76=s
 function pose(t,name='idle',u=0,still=false,exact=false){
  const success=name==='yes'||name==='happy',retry=name==='no'||name==='encourage',waiting=name==='listen',cue=success||retry||waiting||(still&&name==='idle')
  if(cue)name='idle'
@@ -278,7 +278,7 @@ function pose(t,name='idle',u=0,still=false,exact=false){
  const singing=howl,open=singing?(still?1:Math.min(1,u*4)):0
  muzzleBone.scale.setScalar(singing?1:.0001);jaw.scale.setScalar(Math.max(.0001,open));grin.scale.setScalar(Math.max(.0001,1-open))
  set(body.rotation,'y',singing?.59:duel?-.69:paper?.06:cheers||strike?.07:arr&&!cub?(pack?.93:0)+1.98*Math.max(0,1-u/.86)**2:pack?.93:0)
- set(body.position,'x',cub?-3*r:0);set(body.rotation,'x',singing?-.12:nod?.24:cheers?-.15:pack?.069:lead?-.073:.11);set(body.position,'z',-.7*r)
+ set(body.position,'x',0);set(body.rotation,'x',singing?-.12:nod?.24:cheers?-.15:pack?.069:lead?-.073:.11);set(body.position,'z',0);home76=home76||root.position.clone();root.position.x=home76.x-(cub?3*r*s76:0);root.position.z=home76.z-.7*r*s76
  set(body.position,'y',.59+.014*breathe+(cub?.06*Math.abs(S(15*s))*r:0))
  set(torso.scale,'y',1+breathe*.026);set(mane.rotation,'x',.065*S(s*2.67-.4))
  set(head.rotation,'x',howl?-.63:still?0:((nod||arr&&v>.67)?.19*S(u*6):.032*S(s*2.3)))
