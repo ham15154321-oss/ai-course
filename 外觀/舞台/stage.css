@@ -1,0 +1,87 @@
+/* 太空島｜日夜展台。無額外畫布、倒影特效或循環動畫。 */
+#hrg {
+  --deck-bg:radial-gradient(ellipse at 51% 42%,#6094bc 0%,#31587d 40%,#122e4e 74%,#071929 100%);
+  --deck-round:radial-gradient(ellipse at 50% 50%,#87c5e7,#39658b 58%,#0d2443);
+}
+#hrg[data-th=day] {
+  --deck-bg:radial-gradient(ellipse at 52% 39%,#fffdf4 2%,#daeffb 52%,#aacde5 87%,#89b4d0);
+  --deck-round:radial-gradient(ellipse at 50% 40%,#fffcf0,#cceafb 52%,#77aed2);
+}
+#hrg[data-view=lux] #hgLobby .hg-lobby>.orbit62,
+#hrg[data-view=lite] #hgLobby .hg-lobby>.deck-still {
+  background:var(--deck-bg)!important;
+}
+#hrg[data-view=lite] #hgLobby .hg-lobby>.deck-still {
+  display:block; box-sizing:border-box; width:100%; height:clamp(132px,20dvh,236px);
+  border:1px solid #86bbdf66; border-radius:var(--radius,18px);
+  grid-column:1/-1; margin:0; object-fit:contain; pointer-events:none;
+}
+#hrg[data-view=lite] #hgLobby .hg-lobby>.deck-still[hidden],
+#hrg:not([data-view=lite]) .deck-still {display:none!important}
+@media(min-width:1000px){
+  #hrg[data-view=lite] #hgLobby .hg-lobby>.deck-still {height:clamp(204px,29dvh,324px)}
+}
+#hrg[data-view=lux] .orbit62[data-deck]:has(>img[hidden])::after {
+  content:""; position:absolute; inset:auto 0 0; height:20%; z-index:0; pointer-events:none;
+  background:var(--deck-floor) center bottom/contain no-repeat;
+}
+#hrg[data-view=lux] .orbit62[data-deck]>canvas {z-index:1}
+#hrg img[data-deck-pic] {
+  content:var(--deck-pic)!important; object-fit:contain!important; object-position:center center!important;
+  opacity:1!important;
+}
+#hrg .hg-ava:has(img[data-deck-pic=head]) {
+  overflow:hidden!important; background:var(--deck-round)!important; border-radius:50%!important;
+}
+#hrg .hg-ava img[data-deck-pic=head] {
+  position:static!important; display:block; width:100%!important; height:100%!important;
+  margin:0!important; padding:0!important; transform:none!important; border-radius:50%; background:transparent!important;
+}
+#hrg .hg-squad.hgm-captain:has(>img[data-deck-pic=thumb])::before,
+#hrg .hg-pilot-art:has(img[data-deck-pic=thumb])::before {display:none!important}
+#hrg .wd-l:has(#hgWdPh[data-deck-pic=full]) {background:var(--deck-bg)!important}
+#hrg[data-view=lux] .hg-top>.orbit62,
+#hrg[data-view=lite]:has(#hgPhone.on :is(.hg-ring,#hgOpts)) .hg-top::after {
+  background:var(--deck-face,none) center/contain no-repeat,var(--deck-round)!important;
+  border-radius:50%;
+}
+#hrg[data-view=lux] .hg-top>.orbit62>:is(canvas,img,video) {opacity:0!important}
+/* 限定角色靜態預覽。隨機按鈕離開台面，真人照片與其他編輯工具沿用原排版。 */
+#hrg #hgWd .wd-l:has(#hgWdPh[data-deck-pic=full]:not([hidden])) .wd-act {
+  position:absolute; inset:5px 7px auto auto; padding:0; pointer-events:none;
+}
+#hrg #hgWd .wd-l:has(#hgWdPh[data-deck-pic=full]:not([hidden])) .wd-act [data-emo] {display:none}
+#hrg #hgWd .wd-l:has(#hgWdPh[data-deck-pic=full]:not([hidden])) #hgWdRd {
+  pointer-events:auto; color:white; background:#122b47e8; border-color:#b0d4ea83;
+}
+
+#hrg .avatar72:has(>img[data-deck-pic=head]) {background:var(--deck-round)!important}
+#hrg .avatar72 img[data-deck-pic=head] {height:100%; display:block}
+#hrg .hgm-ac.me.say:has(>img[data-deck-pic=thumb])::before {display:none}
+@media (min-width:761px) {
+  #hrg[data-view=lite] #hgLobby .hg-lobby:has(>.deck-still:not([hidden])) {
+    display:grid; grid-template-columns:minmax(0,29%) minmax(0,1fr); gap:12px; align-items:stretch;
+  }
+  #hrg[data-view=lite] #hgLobby .hg-lobby:has(>.deck-still:not([hidden]))>* {grid-column:1/-1; min-width:0}
+  #hrg[data-view=lite] #hgLobby .hg-lobby>.deck-still:not([hidden]) {
+    grid-column:1; grid-row:1; height:clamp(156px,29dvh,325px); align-self:center;
+  }
+  #hrg[data-view=lite] #hgLobby .hg-lobby:has(>.deck-still:not([hidden]))>.hg-me {grid-column:2; grid-row:1; margin:0}
+}
+/* 橫式高耳角色沿用 86 版的背景寬度；新鏡頭已預留耳尖，取消舊畫布位移。 */
+@media (min-width:740px) and (max-width:999px) and (max-height:500px) {
+  #hrg[data-view=lux]:is([data-room=ringing],[data-room=result],[data-room=setup])
+  :is(#hgPhone,#hgBattle) .orbit62[data-deck]:is([data-deck^=sport_],[data-deck^=mecha_],[data-deck^=bunny31_],[data-deck^=explorer_]) {
+    width:var(--scene86,100%)!important; aspect-ratio:auto!important;
+  }
+  #hrg[data-view=lux] :is(#hgPhone,#hgBattle) .orbit62[data-deck]>canvas {top:0!important}
+}
+/* 簡易直式沿用華麗版九宮格的高度，保留台面和下排角色名稱。 */
+@media (max-width:760px) and (orientation:portrait) {
+  #hrg[data-view=lite] #hgWd.v62 .wd-body:has(#hgWdPh.still30:not([hidden])) {
+    grid-template-rows:24% minmax(0,1fr);
+  }
+  #hrg[data-view=lite] #hgWd.v62 .wd-nm {padding:4px 12px}
+  #hrg[data-view=lite] #hgWd.v62 .hg-pilot-row.nine69 .hg-pilot-art {height:60px}
+  #hrg[data-view=lite] #hgWd.v62 .hg-pilot-row.nine69 .hg-pilot-label {font-size:13px;padding-bottom:4px}
+}

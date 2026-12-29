@@ -1,15 +1,15 @@
-/* 領頭狼三款造型（A 沉穩隊長、B 星際指揮官、C 傳奇導師）｜Ivan 2026-12-29 定稿。模型和燈光由 Codex 交付（captain.js、studio.js 原樣），這個檔由 Claude 組，選到領頭狼才載 */
+/* 領頭狼 A、B、C 米白亮面。B 依已核可版本，三款沿用遊戲原模型與動作。 */
 (()=>{
 // Original lead wolf, +Y up +Z front. Shares the game's pose and tracking interface.
 function captain(T,style='B',low=false){
 const B=style==='B',C=style==='C',pi=Math.PI,N=low?16:32
-const fur=C?0x8a8485:B?0x3f3a48:0x3a3841,light=C?0xd7cfc5:0xafa69a,gray=C?0xc6c4c0:0x797d85,
-ivory=0xe4d1be,navy=0x172140,panel=0x2a3451,gold=0xe4b261,ink=0x131116,brown=0x96623c,leather=C?brown:navy
+const fur=C?0x8a8485:B?0x484757:0x413e47,light=C?0xd7cfc5:0xafa69a,gray=C?0xc6c4c0:0x797d85,
+ivory=0xfff2db,navy=0x233568,panel=0x374c79,gold=0xf2bf69,ink=0x131116,brown=0x96623c,leather=C?brown:navy
 const root=new T.Group(),mats=new Map()
 function put(p,o,x,y,z){p.add(o);o.position.set(x,y,z);return o}
 const grp=(p,x=0,y=0,z=0)=>put(p,new T.Group(),x,y,z)
 function mesh(p,geo,c,x=0,y=0,z=0){
- if(!mats.has(c))mats.set(c,new T.MeshStandardMaterial({color:new T.Color(c).convertSRGBToLinear().multiplyScalar(c===ivory?.73:.94),roughness:c===gold?.34:c===ink?.44:.78,metalness:c===gold?.64:.01,side:T.DoubleSide}))
+ if(!mats.has(c))mats.set(c,new T.MeshStandardMaterial({color:new T.Color(c).convertSRGBToLinear().multiplyScalar(c===ivory?1:.94),roughness:c===gold?.34:c===ink?.44:.78,metalness:c===gold?.64:.01,side:T.DoubleSide}))
  return put(p,new T.Mesh(geo,mats.get(c)),x,y,z)
 }
 const ball=(p,c,x,y,z,a,b=a,d=a,r=0)=>{let o=mesh(p,new T.SphereGeometry(1,N,N/2),c,x,y,z);o.scale.set(a,b,d);o.rotation.z=r;return o}
@@ -93,7 +93,7 @@ function grin(x){
  let t=Math.min(Math.abs(x)/.305,1)
  return -.233-.01*Math.sin(t*3.77)+(C?.125:B?.059:.096)*(x>0?(C?.19:B?-.089:.033):1)*(.5-.5*Math.cos(pi*Math.pow(t,C?1.38:1.72)))
 }
-const base=shade(C?0x645f68:B?0x40404b:0x37353e),cream=shade(C?0xcbbdb4:0xae9f95),mask=shade(0x1d161a)
+const base=shade(C?0x645f68:B?0x474959:0x44434b),cream=shade(C?0xcbbdb4:B?0xbbaca1:0xb8aa9d),mask=shade(0x1d161a)
 for(let j=0;j<=h;j++)for(let i=0;i<n;i++){
  const a=2*pi*i/n,b=pi*(j/h-.5)
  let v=new V(Math.sin(a)*Math.cos(b),Math.sin(b),Math.cos(a)*Math.cos(b))
@@ -132,13 +132,14 @@ for(let j=0;j<=h;j++)for(let i=0;i<n;i++){
  let u=(X-.306)/.16
  for(let j=0;j<2;j++){
  const stripe=.009-j*.084-.071*u+(j?.004:.034)*Math.sin(u*pi)
- color.lerp(shade(0xc8bbba),.94*clamp((.024*Math.sin(pi*u)**.67-Math.abs(y-stripe))/.009+.39))
+ color.lerp(shade(0xb8abab),.94*clamp((.024*Math.sin(pi*u)**.67-Math.abs(y-stripe))/.009+.39))
  }
  }
  verts.push(x,y,z);tints.push(...color.toArray())
  if(j){let k=(j-1)*n+i,l=(j-1)*n+(i+1)%n;ind.push(k,l,k+n,l,l+n,k+n)}
 }
-let hull=new T.BufferGeometry();hull.setAttribute('position',new T.Float32BufferAttribute(verts,3));hull.setIndex(ind);const skin=brush(hull,tints);if(C)skin.name='softMuzzle';head.add(skin)
+let hull=new T.BufferGeometry();hull.setAttribute('position',new T.Float32BufferAttribute(verts,3));hull.setIndex(ind);const skin=brush(hull,tints);if(!C)skin.material.emissive.setRGB(.013,.011,.008)
+skin.name='softMuzzle';head.add(skin)
 // Directional guard hairs, sampled on the actual surface, swept out from the brow.
 const fibers=[],fc=[],fnorm=[]
 for(let i=0;i<(low?9000:37100);i++){
@@ -159,9 +160,11 @@ for(let i=0;i<(low?9000:37100);i++){
  }
  let width=dir.clone().cross(normal).multiplyScalar((.002+.005*rand())*(1-.7*snout))
  let len=(.029+.033*rand()+ruff*band*.181)*(1-.84*snout)*(B&&pos.z>.205&&a>.278&&pos.y>-.165?.35:1)
+ if(!C)width.multiplyScalar(1.-.57*snout)
  if(C)len*=.89+.12*ruff-.45*snout
  let tip=pos.clone().addScaledVector(dir,len).addScaledVector(normal,(.003+rand()*.008+ruff*band*.088)*(1-.72*snout))
  let f=.75+rand()*.42
+ if(!C)f=(.99+(f-.96)*(.68-.47*snout))*(1-.09*clamp((.03-pos.y)*12)*ruff)
  if(C){
  const face=clamp((pos.z-.281)*4.7)
  if(pos.z>.312&&pos.y>.075&&pos.y<.254&&a<.331)tip.lerp(pos,.39)
@@ -175,12 +178,12 @@ for(let i=0;i<(low?9000:37100);i++){
  width.multiplyScalar(.63)
  }
  for(let [p,m] of [[pos.clone().sub(width),.78],[pos.clone().add(width),.89],[tip,1.21]]){
- if(C)m=1+(m-1)*(.75-.55*snout)
+ m=1+(m-1)*(.75-.55*snout)
  fibers.push(...p.toArray());fc.push(col.x*f*m,col.y*f*m,col.z*f*m)
  fnorm.push(...normal.toArray())
  }
 }
-let hair=new T.BufferGeometry();hair.setAttribute('position',new T.Float32BufferAttribute(fibers,3));let guard=brush(hair,fc);hair.setAttribute('normal',new T.Float32BufferAttribute(fnorm,3));if(C)guard.name='silverTips';head.add(guard)
+let hair=new T.BufferGeometry();hair.setAttribute('position',new T.Float32BufferAttribute(fibers,3));let guard=brush(hair,fc);hair.setAttribute('normal',new T.Float32BufferAttribute(fnorm,3));guard.name='silverTips';head.add(guard)
 function sweep(p,c,points,r,aspect=1){
  const path=new T.CatmullRomCurve3(points.map(a=>new T.Vector3(...a)))
  const n=low?22:44,ff=path.computeFrenetFrames(n,false)
@@ -229,7 +232,7 @@ for(let s of [-1,1]){
  let shade0=shade(C?0xefdecc:0xead5be).lerp(shade(0xa49584),clamp(Math.abs(x)*12-1)).multiplyScalar(.95-.33*clamp((y+.025)*26))
  if(r<.056){
  let f=clamp((r-.031)*73)
- shade0=shade(0x25161b).lerp(shade(0xffb64b),clamp((.055-r)*130)*f*(.51+.62*clamp(-y*35)))
+ shade0=shade(0x25161b).lerp(shade(C?0xffb64b:0xffb13b),clamp((.055-r)*130)*f*(C?(.51+.62*clamp(-y*35)):(.88+.70*clamp(-y*35))))
  if(r<.03)shade0=shade(0x0d0910)
  }
  if(C){
@@ -241,7 +244,7 @@ for(let s of [-1,1]){
  colors.push(...shade0.toArray())
  }
  geo.geometry.setAttribute('color',new T.Float32BufferAttribute(colors,3))
- geo.material=new T.MeshStandardMaterial({vertexColors:true,roughness:C?.685:.32,envMapIntensity:C?.035:1,side:T.DoubleSide})
+ geo.material=new T.MeshStandardMaterial({vertexColors:true,roughness:C?.685:.32,envMapIntensity:C?.035:.32,side:T.DoubleSide})
  if(C){
  ball(eye,0xffffff,s>0?-.042:-.011,.038,s>0?.066:.071,.0058)
  ball(eye,0xffe5c4,s>0?-.027:.012,.029,.0715,.0022)
@@ -833,10 +836,18 @@ root.userData={id:'wolf_lead',variant:style,bones:{head,body},pose(t,name='idle'
 }}
 root.userData.pose(0);
 const baked=atob(AO[style+Number(low)])
+// Surface IDs are written after existing batches. Preserve baked occlusion order.
+const bColours=[ivory,navy,panel,deep,0x23335a,0x0f142b].map(c=>mats.get(c)?.color)
 let j=0,left=0,dark=1
 root.traverse(o=>{
  if(!o.visible||!o.isMesh)return
  let g=o.geometry,n=g.attributes.position
+ let finish=null,mono=false
+ if(o.name!=='softMuzzle'&&o.name!=='silverTips'&&o.material.metalness<=.2){
+  finish=new T.BufferAttribute(new Uint8Array(n.count*3),3,true)
+  g.setAttribute('bSuit',finish)
+  mono=o.material.color.r!==1||o.material.color.g!==1||o.material.color.b!==1
+ }
  if(!g.index&&n.count>1400){for(let i=0;i<n.count*3;i++)g.attributes.color.array[i]*=.78;return}
  let a=g.attributes.color
  if(!a){
@@ -846,6 +857,14 @@ root.traverse(o=>{
  for(let i=0;i<n.count;i++){
  if(!left){const val=baked.charCodeAt(j++);left=(val>>4)+1;dark=.18+.82*Math.pow((val&15)/15,1.06)}
  left--
+ if(finish){
+  const c=o.material.color,R=mono?c.r:a.getX(i),G=mono?c.g:a.getY(i),Z=mono?c.b:a.getZ(i)
+  for(let z=0;z<bColours.length;z++){
+   const q=bColours[z];if(!q||Math.abs(q.r-R)+Math.abs(q.g-G)+Math.abs(q.b-Z)>.000002)continue
+   finish.setXYZ(i,z===0?1:0,z===0?0:1,dark)
+   break
+  }
+ }
  const light=o.name==='softMuzzle'?.11+.89*dark:dark
  a.setXYZ(i,a.getX(i)*light,a.getY(i)*light,a.getZ(i)*light)
  }
@@ -856,14 +875,17 @@ root.traverse(o=>{
  if(!o.isMesh||mapped.has(o.material)||o.material.metalness>.2)return
  mapped.add(o.material)
  if(o.name==='softMuzzle'||o.name==='silverTips')return
+ o.material.customProgramCacheKey=()=>'captain-pearl-abc-1'
  o.material.onBeforeCompile=s=>{
+  s.vertexShader='attribute vec3 bSuit;varying vec3 vSuitB;\n'+s.vertexShader.replace('#include <begin_vertex>','vSuitB=bSuit;\n#include <begin_vertex>')
+  s.fragmentShader='varying vec3 vSuitB;\n'+s.fragmentShader.replace('#include <roughnessmap_fragment>','#include <roughnessmap_fragment>\nroughnessFactor=mix(roughnessFactor,.36,vSuitB.x);')
  s.vertexShader='varying vec3 vWeave;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvWeave=position;')
  s.fragmentShader='varying vec3 vWeave;\n'+s.fragmentShader.replace('#include <color_fragment>',`#include <color_fragment>
  vec3 coord=vWeave*155.;
  float flicker=fract(sin(dot(floor(coord),vec3(12.989,78.233,45.319)))*43758.5);
  float twill=sin(3.0*(coord.x+coord.y+coord.z))*sin(3.14*(coord.x-coord.y+coord.z));
  float lod=1.-smoothstep(1.5,7.0,length(fwidth(coord)));
- diffuseColor.rgb*=1.0+lod*((flicker-.5)*.24+.12*twill);
+ diffuseColor.rgb*=1.0+lod*(1.0-.80*vSuitB.x)*((flicker-.5)*.24+.12*twill);
  `)
  s.fragmentShader=s.fragmentShader.replace('#include <output_fragment>',`
  // Reduce environment wash on dark cloth; grazing light follows the rounded seams.
@@ -871,6 +893,47 @@ root.traverse(o=>{
  float shine = smoothstep(.18,.67,max(diffuseColor.r,max(diffuseColor.g,diffuseColor.b)));
  outgoingLight*=mix(.785,1.075,shine);
  outgoingLight+=vec3(.038,.041,.052)*pow(fibreRim,3.)*lod;
+ // Reflected softboxes travel with the surface as the wolf moves.
+vec3 vDirB = normalize(vViewPosition);
+vec3 reflB = reflect(-vDirB,normal);
+float fresB = pow(1.0-clamp(dot(normal,vDirB),0.,1.),2.7);
+float kB = max(0.,dot(normal,normalize(vec3(-.56,.8,.78))));
+float sideB = max(0.,dot(normal,normalize(vec3(.79,.26,.49))));
+float ribbonB=1.-smoothstep(.044,.265,abs(dot(reflB, normalize(vec3(.82,-.22,.42)))));
+float barB=(1.-smoothstep(.03,.14,abs(dot(reflB, normalize(vec3(.80,.05,-.68))))))*.67;
+float rollB=1.-smoothstep(.04,.23,abs(reflB.y-.50+reflB.x*.15));
+float upB = smoothstep(-.21,.87,reflB.y);
+float glossB = (.34*ribbonB+.22*rollB+.27*barB+.062*upB);
+if(vSuitB.x>.01){
+ float occ=pow(clamp(vSuitB.z,0.,1.),.424);
+ vec3 warm=vec3(1.,.899,.76);
+ vec3 enamel=warm*(.587+.183*kB+.094*sideB+.061*normal.y)*occ;
+ enamel+=outgoingLight*.345;
+ float sheenB=1.-smoothstep(.018,.177,abs(reflB.y-.28*reflB.x-.73*vViewPosition.y-.024));
+ enamel+=vec3(.991,.99,1.)*sheenB*.149*occ*max(0.,normal.z);
+
+ enamel+=mix(vec3(.98,.962,.925),vec3(.865,.944,1.),sideB)*(glossB+.32*fresB)*occ;
+ float sweepB=abs(.34*reflB.x-.59*reflB.y+vViewPosition.y+.32*vViewPosition.x+.145);
+ float topB=1.-smoothstep(.018,.24,sweepB);
+ enamel+=vec3(1.,.992,.964)*(.228*topB+.071*pow(max(0.,normal.z),5.))*occ;
+ // The convex breast panel catches the long overhead diffuser.
+ float chestB=smoothstep(.77,.99,vWeave.y)*smoothstep(.12,.27,vWeave.z);
+ float arcB=abs(vWeave.y-1.142+.13*reflB.x-.15*reflB.y+.18*vWeave.x);
+ float splashB=1.-smoothstep(.017,.105,arcB);
+ enamel+=vec3(1.,.968,.901)*chestB*(.121+.233*splashB+.075*max(normal.z,0.))*occ;
+ // A gentle highlight shoulder, with colour remaining in half-tones.
+ vec3 excess=max(vec3(0.),enamel-.795);
+ enamel=min(enamel,vec3(.795))+.223*(1.-exp(-excess*4.72));
+ outgoingLight=mix(outgoingLight,enamel,vSuitB.x);
+}else if(vSuitB.y>.01){
+ float silk=pow(clamp(vSuitB.z,0.,1.),.80);
+ vec3 blue=outgoingLight*vec3(.81,.94,1.25)+vec3(.0135,.026,.058)*silk*(.47+.53*kB);
+ blue+=vec3(.5,.71,1.)*(.082*glossB+.122*fresB)*silk;
+ outgoingLight=mix(outgoingLight,blue,vSuitB.y);
+}else{
+ float feather=smoothstep(.028,.19,max(diffuseColor.r,diffuseColor.b));
+ outgoingLight=outgoingLight*vec3(1.12,1.14,1.18)+vec3(.89,.95,1.)*(.031*feather*kB+.072*fresB)*feather;
+}
  #include <output_fragment>
  `)
  }
@@ -880,6 +943,7 @@ const polished=new Set()
 root.traverse(o=>{
  if(!o.isMesh||polished.has(o.material)||o.material.metalness<.2)return
  polished.add(o.material)
+ o.material.customProgramCacheKey=()=>"captain-gold-abc-1"
  o.material.onBeforeCompile=shader=>{
  shader.fragmentShader=shader.fragmentShader.replace('#include <output_fragment>',`
  vec3 viewRay=normalize(vViewPosition);
@@ -895,6 +959,7 @@ root.traverse(o=>{
  vec3 environment=vec3(.29,.192,.117)+vec3(.73,.64,.51)*ceiling+vec3(.39,.28,.165)*wall;
  vec3 satin=diffuseColor.rgb*(environment+vec3(1.1,1.06,.96)*glint);
  outgoingLight=.505*outgoingLight+1.13*satin+vec3(1.,.81,.55)*(.265*glint*glint+.25*rim);
+ outgoingLight=outgoingLight*vec3(1.14,1.11,.99)+vec3(1.,.864,.57)*(.115*strip1+.112*halo+.060*rim);
  #include <output_fragment>
  `)
  }
