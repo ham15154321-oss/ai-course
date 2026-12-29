@@ -1625,7 +1625,7 @@ function mount(ctx){
  listen(renderer.domElement,'webglcontextrestored',()=>{if(!keep){clearTimeout(restoreTimer);lost=false;renderer.domElement.hidden=false;current='';sync()}})
  }catch(e){lost=true;issue('3D 無法啟動','使用靜態角色');weak('webgl')}
  }
- function actor(L){
+ function actor(L){if(L.style==='wolf_lead'&&window.Lead3?.build)return Lead3.build(THREE,L,small);
  if(['sport','mecha','explorer','bunny31'].includes(L.style))return Crew(L,small)
  if(L.style==='fox31'||L.style==='fox_mid')return FoxMid(L,small)
  if(!['duck','sport','mecha','explorer','bunny31','fox31','wolf_lead','wolf_pack','wolf_cub'].includes(L.style))return ISLK.build({...L},{hi:!small})
@@ -1840,15 +1840,15 @@ if(battle){
  if(screen==='duel')box=box.parentNode;
  if(screen==='award'&&host.parentElement!==box){box.prepend(host);battle.scrollTop=0}
  if(box!==host.parentElement&&box!==host.nextElementSibling){if(screen==='home')box.prepend(host);else if(box.matches('.hg-top'))box.append(host);else box.before(host)}
- host.hidden=false;fallback.src=ctx.asset('../靜態角色/'+look.style+'_'+look.zone+(look.style.startsWith('wolf_')||look.style==='fox_mid'?'_'+theme+'_idle_0'+(look.style==='wolf_lead'&&window.leadAura==='A'?'_A':''):'')+'.webp')
+ host.hidden=false;fallback.src=look.style==='wolf_lead'&&window.Lead3?Lead3.thumb(look):ctx.asset('../靜態角色/'+look.style+'_'+look.zone+(look.style.startsWith('wolf_')||look.style==='fox_mid'?'_'+theme+'_idle_0'+(look.style==='wolf_lead'&&window.leadAura==='A'?'_A':''):'')+'.webp')
  background(screen,theme)
  if(!root.getClientRects().length||hidden||document.hidden)return
  renderJob=requestAnimationFrame(()=>{
  if(signal.aborted||hidden||document.hidden||!host.clientWidth||!host.clientHeight)return
- gpu();if(lost)return
+ if(look.style==='wolf_lead'&&window.Lead3&&!Lead3.build){if((Lead3.miss||0)<2)Lead3.need().then(()=>{if(!signal.aborted)sync()});stop();fallback.hidden=false;if(renderer)renderer.domElement.style.visibility='hidden';return}gpu();if(lost)return;renderer.domElement.style.visibility=''
  let lineup=[look]
  let key=JSON.stringify([theme,lineup,window.leadAura,arena()]);if(key!==current){
- empty();light?.();light=(lineup.some(v=>['sport','mecha','explorer','bunny31','fox_mid','fox31'].includes(v.style))?studioFox:studio62)(renderer,scene,theme!=='day',look.style==='wolf_lead');current=key
+ empty();light?.();light=(lineup.some(v=>['sport','mecha','explorer','bunny31','fox_mid','fox31'].includes(v.style))?studioFox:studio62)(renderer,scene,theme!=='day',look.style==='wolf_lead');if(look.style==='wolf_lead'&&window.Lead3?.light){const previous=light,clearLead=Lead3.light(THREE,scene,theme!=='day');light=()=>{clearLead();previous?.()}}current=key
  lineup.forEach((L,i)=>{let m=actor(L)
  cast.push(m);scene.add(m)})
  }
