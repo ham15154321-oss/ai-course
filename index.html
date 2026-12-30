@@ -7300,7 +7300,7 @@ window.__isl={openChat:function(a){openChat(a);},wr:function(){return [WR&&WR.st
 (function(){
 'use strict';
 if(document.body.classList.contains('voteonly'))return;
-var BUILD='1940ab9a7e',A=window.APP,C=window.CORE||{};
+var BUILD='978b5679c0',A=window.APP,C=window.CORE||{};
 if(!A||!A.api)return;
 var busy=false,ready=false,auto=/[?&]game\b/.test(location.search)||/^#(?:game|hrg)(?:$|[/?&=])/i.test(location.hash),box=null,shown=false;
 function me(){try{return A.me()||{};}catch(e){return {};}}
@@ -7379,7 +7379,7 @@ function card(html){if(!box){var s=document.createElement('style');s.textContent
 function shut(){if(!box||(only53()&&!ready)||(leaving53&&cardsOnly53))return;shown=false;box.classList.remove('on');var b=box;setTimeout(function(){if(!b.classList.contains('on'))b.hidden=true;},240);}
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&box&&!box.hidden&&!busy)shut();});
 
-function ask(msg){var b=card('<small>第一次進來</small><h3>打你的通行碼</h3><p>柏翰給你的 6 個數字。打對一次，這支手機之後就不用再打</p><input id="hrgCode" inputmode="numeric" pattern="[0-9]*" autocomplete="off" maxlength="6" aria-label="通行碼"><div class="ge" role="alert">'+esc(msg||'')+'</div><div class="gr"><button type="button" id="hrgNo">先不要</button><button type="button" class="go" id="hrgGo">進入遊戲</button></div>');
+function ask(msg){var b=card('<small>'+(msg?'再打一次':'第一次進來')+'</small><h3>打你的通行碼</h3><p>柏翰給你的，或你自己改過的 6 個數字。打對一次，這支手機之後就不用再打</p><input id="hrgCode" inputmode="numeric" pattern="[0-9]*" autocomplete="off" maxlength="6" aria-label="通行碼"><div class="ge" role="alert">'+esc(msg||'')+'</div><div class="gr"><button type="button" id="hrgNo">先不要</button><button type="button" class="go" id="hrgGo">進入遊戲</button></div>');
  var i=b.querySelector('#hrgCode'),go=b.querySelector('#hrgGo');function send(){var v=i.value.replace(/\D/g,'');if(v.length<6){b.querySelector('.ge').textContent='通行碼是 6 個數字';i.focus();return;}go.disabled=true;getKey(v);}
  go.onclick=send;i.addEventListener('keydown',function(e){if(e.key==='Enter')send();});b.querySelector('#hrgNo').onclick=shut;setTimeout(function(){try{i.focus();}catch(e){}},120);}
 function loading(t,p){if(!box||!box.querySelector('.gb'))card('<small>人力發展遊戲</small><h3 id="hrgLt"></h3><p>第一次會久一點，之後就快了</p><div class="gb"><i></i></div>');box.querySelector('#hrgLt').textContent=t;box.querySelector('.gb i').style.width=Math.round(p*100)+'%';}
@@ -7443,7 +7443,9 @@ function flush(keep){if(!current53())return;clearTimeout(ft);ft=0;if(sending&&!k
  sending=true;A.api('game_save',{gcode:cred,items:items},done);}
 /* 日報拍照：遊戲只說要做什麼，名字和通行碼由入口帶，後台再核對一次。換了人就不回傳 */
 window.HRG_DAILYAPI=function(action,data,cb){var who=me().name,d={};if(!/^daily_[a-z]+$/.test(action)||!current53()){cb({ok:false,code:'service'});return;}for(var k in data)d[k]=data[k];d.gcode=cred;
- A.api(action,d,function(r){if(me().name===who&&current53())cb(r||{ok:false,code:'service'});});};
+ A.api(action,d,function(r){if(me().name===who&&current53()){if(action==='daily_setcode'&&r&&r.ok&&!/^m58\./.test(cred)){cred=String(data.next);lsS(ck(),cred);}cb(r||{ok:false,code:'service'});}});};
+/* 改通行碼：遊戲要知道這支手機是用什麼進來的。phone＝審核通過的手機，不用打舊的 */
+function codeKind(){return me().tcode?'':/^m58\./.test(cred)?'phone':cred?'code':'';}
 window.HRG_CLOUD={db:{
  doc:function(p){var k=String(p).split('/').pop();return {set:function(x){return new Promise(function(res){if(local28(k)){res();return;}pend[k]={v:x.v==null?null:slim(k,x.v),at:x.at||Date.now()};waiters.push(res);if(!ft)ft=setTimeout(flush,1500);});}};},
  collection:function(){return {get:function(){return new Promise(function(res,rej){A.api('game_load',{gcode:cred},function(r){if(!r||!r.ok){rej(new Error('load'));return;}var it=r.items||{};res({docs:Object.keys(it).filter(function(k){return !local28(k);}).map(function(k){return {id:k,data:function(){return it[k];}};}),metadata:{fromCache:false}});});});}};}
@@ -7462,7 +7464,7 @@ function crew(){if(!window.ISLCREW||crewBusy||crewFail>2)return;var m=me(),nm=m.
 /* 登出或換成沒開通的人：把玩家人物收起來，學生不會看到上一位留下的 */
 function crewOff(){crewKey='';if(crewShown&&window.ISLCREW){crewShown=false;window.ISLCREW([]);}}
 
-window.HRGGATE={sync:sync,start:start,manager29:manager53,allowed28:function(){return ready&&!!role()&&lsG("hrg_owner")===me().name;}};
+window.HRGGATE={sync:sync,codeKind:codeKind,start:start,manager29:manager53,allowed28:function(){return ready&&!!role()&&lsG("hrg_owner")===me().name;}};
 sync();
 })();
 
