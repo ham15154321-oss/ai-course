@@ -7300,7 +7300,7 @@ window.__isl={openChat:function(a){openChat(a);},wr:function(){return [WR&&WR.st
 (function(){
 'use strict';
 if(document.body.classList.contains('voteonly'))return;
-var BUILD='e73caf0d85',A=window.APP,C=window.CORE||{};
+var BUILD='16d06c1f30',A=window.APP,C=window.CORE||{};
 if(!A||!A.api)return;
 var busy=false,ready=false,auto=/[?&]game\b/.test(location.search)||/^#(?:game|hrg)(?:$|[/?&=])/i.test(location.hash),box=null,shown=false;
 function me(){try{return A.me()||{};}catch(e){return {};}}
@@ -7381,7 +7381,7 @@ function card(html){if(!box){var s=document.createElement('style');s.textContent
 function shut(){if(!box||(only53()&&!ready)||(leaving53&&cardsOnly53))return;shown=false;box.classList.remove('on');var b=box;setTimeout(function(){if(!b.classList.contains('on'))b.hidden=true;},240);}
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&box&&!box.hidden&&!busy)shut();});
 
-function ask(msg){var b=card('<small>'+(msg?'再打一次':'第一次進來')+'</small><h3>打你的通行碼</h3><p>柏翰給你的，或你自己改過的 6 個數字。打對一次，這支手機之後就不用再打</p><input id="hrgCode" inputmode="numeric" pattern="[0-9]*" autocomplete="off" maxlength="6" aria-label="通行碼"><div class="ge" role="alert">'+esc(msg||'')+'</div><div class="gr"><button type="button" id="hrgNo">先不要</button><button type="button" class="go" id="hrgGo">進入遊戲</button></div>');
+function ask(msg){pack113('hrg-a');if(role()==='mgr')pack113('hrg-b');var b=card('<small>'+(msg?'再打一次':'第一次進來')+'</small><h3>打你的通行碼</h3><p>柏翰給你的，或你自己改過的 6 個數字。打對一次，這支手機之後就不用再打</p><input id="hrgCode" inputmode="numeric" pattern="[0-9]*" autocomplete="off" maxlength="6" aria-label="通行碼"><div class="ge" role="alert">'+esc(msg||'')+'</div><div class="gr"><button type="button" id="hrgNo">先不要</button><button type="button" class="go" id="hrgGo">進入遊戲</button></div>');
  var i=b.querySelector('#hrgCode'),go=b.querySelector('#hrgGo');function send(){var v=i.value.replace(/\D/g,'');if(v.length<6){b.querySelector('.ge').textContent='通行碼是 6 個數字';i.focus();return;}go.disabled=true;getKey(v);}
  go.onclick=send;i.addEventListener('keydown',function(e){if(e.key==='Enter')send();});b.querySelector('#hrgNo').onclick=shut;setTimeout(function(){try{i.focus();}catch(e){}},120);}
 function loading(t,p){if(!box||!box.querySelector('.gb'))card('<small>人力發展遊戲</small><h3 id="hrgLt"></h3><p>第一次會久一點，之後就快了</p><div class="gb"><i></i></div>');box.querySelector('#hrgLt').textContent=t;box.querySelector('.gb i').style.width=Math.round(p*100)+'%';}
@@ -7390,7 +7390,7 @@ function fail(m){busy=false;var b=card('<small>人力發展遊戲</small><h3>沒
 function start(){if(refresh53())return;if(ready){if(window.HRG)window.HRG.open();return;}if(busy)return;if(!role()){say('你的名字還沒有開通遊戲');return;}
  if(!(window.crypto&&crypto.subtle)){if(only53()){fail('請用手機的 Safari 或 Chrome 重新開啟');return;}card('<small>人力發展遊戲</small><h3>這個瀏覽器打不開</h3><p>請用手機的 Safari 或 Chrome 開這個網址</p><div class="gr" style="margin-top:1rem"><button type="button" id="hrgNo">好</button></div>').querySelector('#hrgNo').onclick=shut;return;}
  if(me().tcode){getKey('');return;}var c=lsG(ck());if(c)getKey(c);else ask('');}
-function getKey(code){if(refresh53())return;session53=identity53();busy=true;cred=code;A.api('game_key',{gcode:code},function(r){
+function getKey(code){if(refresh53())return;session53=identity53();busy=true;cred=code;early113();A.api('game_key',{gcode:code},function(r){
  if(refresh53())return;
  if(!r||!r.ok){busy=false;var cd=r&&r.code;if(cd==='badcode'){lsS(ck(),'');ask(code?(r.msg||'通行碼不對'):'');}else if(cd==='off'||cd==='norole'){if(only53())fail(r.msg||'請確認身分後重試');else shut();say(r.msg);if(A.refresh)A.refresh();}else fail((r&&r.msg)||'連不上，請檢查網路');return;}
  if(code)lsS(ck(),code);load(r);});}
@@ -7400,14 +7400,33 @@ function owner(){var n=me().name||'',o=lsG('hrg_owner');if(o&&o!==n){try{Object.
 function b64(s){var b=atob(s),u=new Uint8Array(b.length);for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u;}
 function grab(url,onp){return fetch(url).then(function(r){if(!r.ok)throw new Error('http');var n=+r.headers.get('Content-Length')||0;if(!r.body||!r.body.getReader||!n)return r.arrayBuffer();
  var rd=r.body.getReader(),parts=[],got=0;return (function pump(){return rd.read().then(function(x){if(x.done){var u=new Uint8Array(got),o=0;parts.forEach(function(p){u.set(p,o);o+=p.length;});return u.buffer;}parts.push(x.value);got+=x.value.length;onp(Math.min(1,got/n));return pump();});})();});}
-function open1(buf,key){var u=new Uint8Array(buf);return crypto.subtle.importKey('raw',b64(key),'AES-GCM',false,['decrypt']).then(function(k){return crypto.subtle.decrypt({name:'AES-GCM',iv:u.slice(0,12)},k,u.slice(12));}).then(function(p){return JSON.parse(new TextDecoder().decode(p));});}
+/* 先壓再鎖的小檔（gz.bin，少一半以上）；瀏覽器不會解壓或小檔拿不到，就拿原本那個。
+   打通行碼、核對名字的時候就先在背景下載，核對好馬上開（fast113） */
+var GZ113=typeof DecompressionStream==='function',pre113={};
+function pack113(n){
+ if(pre113[n])return pre113[n];
+ var s={on:null},hit=function(p){if(s.on)s.on(p);};pre113[n]=s;
+ var full=function(){s.gz=false;return grab(n+'.bin?v='+BUILD,hit);};
+ s.p=GZ113?(s.gz=true,grab('外觀/包/'+n+'.gz.bin?v='+BUILD,hit).catch(full)):full();
+ s.p.catch(function(){delete pre113[n];});
+ return s;
+}
+function unpack113(n,key,onp){
+ var s=pack113(n);s.on=onp;
+ return s.p.then(function(buf){
+  if(!s.gz)return open1(buf,key);
+  return open1(buf,key,true).catch(function(){return grab(n+'.bin?v='+BUILD,onp).then(function(b){return open1(b,key);});});
+ });
+}
+function early113(){try{var n=me().name;if(!n||ready||(document.body.classList.contains('voteonly')))return;if(lsG('hrg_gcode_'+n)||me().tcode){pack113('hrg-a');if(role()==='mgr')pack113('hrg-b');}}catch(e){}}
+function open1(buf,key,gz){var u=new Uint8Array(buf);return crypto.subtle.importKey('raw',b64(key),'AES-GCM',false,['decrypt']).then(function(k){return crypto.subtle.decrypt({name:'AES-GCM',iv:u.slice(0,12)},k,u.slice(12));}).then(function(p){return gz?new Response(new Blob([p]).stream().pipeThrough(new DecompressionStream('gzip'))).text():new TextDecoder().decode(p);}).then(function(s){return JSON.parse(s);});}
 /* 比較大、不是每個人都會看的圖，另外鎖一包，點開才拿 */
 var ka='',kept={};
 function asset(path){if(!ka||!current53())return Promise.reject(new Error('off'));return kept[path]||(kept[path]=grab(path+'?v='+BUILD,function(){}).then(function(b){return open1(b,ka);}).catch(function(e){delete kept[path];throw e;}));}
 function run(code,id){var s=document.createElement('script');if(id)s.id=id;s.textContent=code;document.body.appendChild(s);}
 function load(r){ka=r.a;var two=!!r.b,w=two?.5:1;loading('正在打開遊戲',.04);
- grab('hrg-a.bin?v='+BUILD,function(p){loading('正在打開遊戲',.04+p*.9*w);}).then(function(buf){return open1(buf,r.a);}).then(function(a){
-  if(!two)return [a,null];return grab('hrg-b.bin?v='+BUILD,function(p){loading('正在打開遊戲',.04+.9*(w+p*w));}).then(function(buf){return open1(buf,r.b);}).then(function(b){return [a,b];});
+ unpack113('hrg-a',r.a,function(p){loading('正在打開遊戲',.04+p*.9*w);}).then(function(a){
+  if(!two)return [a,null];return unpack113('hrg-b',r.b,function(p){loading('正在打開遊戲',.04+.9*(w+p*w));}).then(function(b){return [a,b];});
  }).then(function(x){loading('快好了',.97);var a=x[0],b=x[1];
   var st=document.createElement('style');st.id='hrg-css';st.textContent=a.css;document.head.appendChild(st);
   if(refresh53())return;
@@ -7470,6 +7489,7 @@ function crew(){if(!window.ISLCREW||crewBusy||crewFail>2)return;var m=me(),nm=m.
 function crewOff(){crewKey='';if(crewShown&&window.ISLCREW){crewShown=false;window.ISLCREW([]);}}
 
 window.HRGGATE={sync:sync,asset:asset,codeKind:codeKind,start:start,manager29:manager53,allowed28:function(){return ready&&!!role()&&lsG("hrg_owner")===me().name;}};
+if(auto||document.getElementById('entry57'))early113();
 sync();
 })();
 
